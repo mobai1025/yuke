@@ -1,0 +1,135 @@
+<!-- pages/detail/detail.wxml —— 商品详情 -->
+<view class="bg">
+  <view class="orb orb-a"></view>
+  <view class="orb orb-b"></view>
+</view>
+
+<view class="navbar">
+  <view class="navbar__inner" style="padding-top:{{navH - 44}}px; height:{{navH}}px;">
+    <view class="navbar__back" bindtap="goBack">
+      <view class="navbar__back--icon"></view>
+    </view>
+    <text class="navbar__title">商品详情</text>
+    <view class="nav-btn" bindtap="goCart">
+      <view class="ico ico-28 ico-cart"></view>
+      <view class="nav-btn__badge" wx:if="{{cartCount > 0}}">{{cartCount > 99 ? '99+' : cartCount}}</view>
+    </view>
+  </view>
+</view>
+
+<view class="page page--nocap" style="padding-top:{{navH}}px;" wx:if="{{goods}}">
+
+  <!-- 图片轮播 -->
+  <view class="gallery">
+    <swiper class="gallery__swiper" circular bindchange="onSwiper" autoplay interval="4200" duration="520">
+      <swiper-item wx:for="{{goods.images}}" wx:key="*this">
+        <image class="gallery__img img-fallback" src="{{item}}" mode="aspectFill"></image>
+      </swiper-item>
+    </swiper>
+    <view class="gallery__dots">
+      <view
+        wx:for="{{goods.images}}"
+        wx:key="*this"
+        class="gallery__dot {{current === index ? 'gallery__dot--on' : ''}}"
+      ></view>
+    </view>
+  </view>
+
+  <view class="wrap">
+
+    <!-- 基础信息 -->
+    <view class="info glass">
+      <view class="info__tags">
+        <text class="tag {{item === '旗舰' ? 'tag--gold' : ''}}" wx:for="{{goods.tags}}" wx:key="*this">{{item}}</text>
+      </view>
+      <view class="info__name">{{goods.name}}</view>
+      <view class="info__sub text-faint">{{goods.subtitle}}</view>
+      <view class="info__price-row">
+        <view class="price price--lg">
+          <text class="price__sym">¥</text>
+          <text class="price__int">{{goods.priceInt}}</text>
+          <text class="price__dec">{{goods.priceDec}}</text>
+        </view>
+        <text class="price-origin" wx:if="{{goods.originText}}">¥{{goods.originText}}</text>
+        <text class="info__sales">已售 {{goods.salesText}}</text>
+      </view>
+    </view>
+
+    <!-- 服务保障 -->
+    <view class="promise glass-soft">
+      <view class="promise__item">
+        <view class="ico ico-28 ico-shield"></view>
+        <text>官方正品</text>
+      </view>
+      <view class="promise__item">
+        <view class="ico ico-28 ico-truck"></view>
+        <text>顺丰包邮</text>
+      </view>
+      <view class="promise__item">
+        <view class="ico ico-28 ico-clock"></view>
+        <text>7 天无理由</text>
+      </view>
+    </view>
+
+    <!-- 规格 -->
+    <view class="block glass-soft">
+      <view class="block__head">
+        <text class="block__title">{{goods.specName}}</text>
+        <text class="block__val">{{goods.specOptions[specIndex]}}</text>
+      </view>
+      <view class="spec-list">
+        <view
+          wx:for="{{goods.specOptions}}"
+          wx:key="*this"
+          class="spec {{specIndex === index ? 'spec--on' : ''}}"
+          data-index="{{index}}"
+          bindtap="onSpec"
+        >{{item}}</view>
+      </view>
+    </view>
+
+    <!-- 数量 -->
+    <view class="block glass-soft">
+      <view class="block__head">
+        <text class="block__title">购买数量</text>
+        <text class="block__val">库存 {{goods.stock}}</text>
+      </view>
+      <view class="qty">
+        <view class="qty__btn" data-delta="-1" bindtap="onQty">
+          <view class="ico ico-28 ico-minus"></view>
+        </view>
+        <text class="qty__num">{{qty}}</text>
+        <view class="qty__btn qty__btn--on" data-delta="1" bindtap="onQty">
+          <view class="ico ico-28 ico-plus"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 商品详情 -->
+    <view class="block glass">
+      <view class="block__title">商品详情</view>
+      <view class="detail__text">{{goods.desc}}</view>
+      <view class="hairline mt-24"></view>
+      <view class="feat" wx:for="{{goods.features}}" wx:key="*this">
+        <view class="feat__ico">
+          <view class="ico ico-24 ico-check"></view>
+        </view>
+        <text class="feat__text">{{item}}</text>
+      </view>
+    </view>
+
+    <view class="footnote">余客严选 · 由团队实物试用后上架</view>
+  </view>
+</view>
+
+<!-- 底部操作栏 -->
+<view class="actions">
+  <view class="actions__inner glass-hi">
+    <view class="actions__cart" bindtap="goCart">
+      <view class="ico ico-40 ico-cart"></view>
+      <text class="actions__cart-text">购物车</text>
+    </view>
+    <view class="btn btn--ghost actions__btn" bindtap="onAddCart">加入购物车</view>
+    <view class="btn btn--primary actions__btn" bindtap="onBuyNow">立即购买</view>
+  </view>
+</view>

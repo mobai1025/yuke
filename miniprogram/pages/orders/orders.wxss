@@ -1,0 +1,89 @@
+/* pages/orders/orders.wxss —— 我的订单 */
+
+.orders-head { font-size: 24rpx; color: var(--text-faint); }
+
+/* 筛选 chips（复用首页 chip 样式） */
+.filters { white-space: nowrap; display: flex; margin-top: 24rpx; }
+.chip {
+  flex-shrink: 0;
+  height: 68rpx;
+  padding: 0 32rpx;
+  margin-right: 16rpx;
+  border-radius: 999rpx;
+  display: flex; align-items: center;
+  font-size: 26rpx;
+  color: var(--text-dim);
+  background: rgba(255, 255, 255, .045);
+  border: 2rpx solid rgba(255, 255, 255, .09);
+  transition: all .22s ease;
+}
+.chip--on {
+  color: #fff;
+  font-weight: 600;
+  background: linear-gradient(180deg, rgba(85, 152, 255, .95), rgba(30, 94, 214, .95));
+  border-color: rgba(150, 190, 255, .45);
+  box-shadow: inset 0 2rpx 0 rgba(255, 255, 255, .35);
+}
+
+/* 订单卡 */
+.order-list { display: flex; flex-direction: column; gap: 24rpx; margin-top: 28rpx; }
+.order { padding: 28rpx; }
+.order__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 22rpx;
+  border-bottom: 2rpx solid rgba(255, 255, 255, .07);
+}
+.order__no {
+  font-size: 23rpx;
+  color: var(--text-faint);
+  letter-spacing: 1rpx;
+}
+.order__status { font-size: 25rpx; font-weight: 600; }
+.order__status--unpaid { color: #FFC36B; }
+.order__status--paid { color: var(--accent-soft); }
+.order__status--done { color: var(--text-dim); }
+
+/* 商品行 */
+.order__goods { padding: 20rpx 0 6rpx; }
+.og { display: flex; align-items: center; gap: 20rpx; padding: 12rpx 0; }
+.og__media {
+  width: 108rpx; height: 108rpx;
+  border-radius: 18rpx;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.og__img { width: 108rpx; height: 108rpx; }
+.og__body { flex: 1; min-width: 0; }
+.og__name {
+  font-size: 26rpx; font-weight: 600; line-height: 1.35;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.og__spec { font-size: 21rpx; color: var(--text-faint); margin-top: 6rpx; }
+.og-more { font-size: 21rpx; color: var(--text-faint); padding: 8rpx 0 0 128rpx; }
+
+/* 底部 */
+.order__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 20rpx;
+  border-top: 2rpx solid rgba(255, 255, 255, .07);
+}
+.order__time {
+  display: flex; align-items: center; gap: 10rpx;
+  font-size: 21rpx; color: var(--text-faint);
+}
+.order__sum { display: flex; align-items: baseline; gap: 10rpx; }
+.order__sum-label { font-size: 22rpx; color: var(--text-faint); }
+
+.order__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16rpx;
+  margin-top: 22rpx;
+}
+.order__done { font-size: 22rpx; color: var(--text-faint); }
+
+.empty__btn { margin: 36rpx auto 0; width: 320rpx; }

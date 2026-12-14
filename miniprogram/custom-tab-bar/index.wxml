@@ -1,0 +1,21 @@
+<!-- custom-tab-bar/index.wxml —— 悬浮玻璃胶囊导航 -->
+<view class="tabbar">
+  <view
+    wx:for="{{list}}"
+    wx:key="pagePath"
+    class="tab {{selected === index ? 'tab--on' : ''}}"
+    data-index="{{index}}"
+    data-path="{{item.pagePath}}"
+    bindtap="onTap"
+    hover-class="tab--press"
+    hover-stay-time="80"
+  >
+    <view class="tab__btn">
+      <view class="tab__icon {{item.icon}} {{selected === index ? item.icon + '--on' : ''}}"></view>
+      <view class="tab__badge" wx:if="{{item.icon === 'icon-cart' && cartCount > 0}}">
+        {{cartCount > 99 ? '99+' : cartCount}}
+      </view>
+    </view>
+    <text class="tab__text">{{item.text}}</text>
+  </view>
+</view>

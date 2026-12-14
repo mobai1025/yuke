@@ -1,0 +1,129 @@
+<!-- pages/index/index.wxml —— 首页 -->
+<view class="bg">
+  <view class="orb orb-a"></view>
+  <view class="orb orb-b"></view>
+  <view class="orb orb-c"></view>
+</view>
+
+<!-- 导航栏 -->
+<view class="navbar">
+  <view class="navbar__inner" style="padding-top:{{navH - 44}}px; height:{{navH}}px;">
+    <view class="brand">
+      <view class="brand__mark">余</view>
+      <view class="brand__text">
+        余客严选
+        <text class="brand__sub">CURATED STORE</text>
+      </view>
+    </view>
+    <view class="nav-actions">
+      <view class="nav-btn" bindtap="goCart">
+        <view class="ico ico-28 ico-cart"></view>
+        <view class="nav-btn__badge" wx:if="{{cartCount > 0}}">{{cartCount > 99 ? '99+' : cartCount}}</view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<view class="page" style="padding-top:{{navH}}px;">
+  <view class="wrap">
+
+    <!-- Hero 玻璃卡 -->
+    <view class="hero glass-hi">
+      <view class="eyebrow">
+        <view class="dot"></view>
+        2026 精选上架
+      </view>
+      <view class="hero__title">只收录经得起<text class="hero__hl">长期使用</text>的东西</view>
+      <view class="hero__desc">每款商品都由团队实物试用 30 天以上，宁可少，不肯将就。</view>
+      <view class="hero__stats">
+        <view class="hero__stat">
+          <text class="hero__num">{{goods.length}}</text>
+          <text class="hero__label">在售单品</text>
+        </view>
+        <view class="hero__stat">
+          <text class="hero__num">98.6%</text>
+          <text class="hero__label">好评率</text>
+        </view>
+        <view class="hero__stat">
+          <text class="hero__num">{{priceRange.min}}<text class="hero__num-unit">元起</text></text>
+          <text class="hero__label">入门价位</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 搜索 -->
+    <view class="search glass">
+      <view class="ico ico-32 ico-search"></view>
+      <input
+        class="search__input"
+        placeholder="搜索商品名称或特点"
+        placeholder-class="search__ph"
+        value="{{keyword}}"
+        confirm-type="search"
+        bindinput="onSearch"
+      />
+      <view class="search__clear" wx:if="{{keyword}}" bindtap="clearSearch">
+        <view class="ico ico-24 ico-close"></view>
+      </view>
+    </view>
+
+    <!-- 分类 -->
+    <scroll-view class="chips" scroll-x enable-flex show-scrollbar="{{false}}">
+      <view
+        wx:for="{{categories}}"
+        wx:key="id"
+        class="chip {{categoryId === item.id ? 'chip--on' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onCategory"
+      >{{item.name}}</view>
+    </scroll-view>
+
+    <!-- 商品列表 -->
+    <view class="sec-head mt-32">
+      <text class="sec-title">全部商品</text>
+      <text class="sec-more">{{goods.length}} 件</text>
+    </view>
+
+    <view class="goods-list">
+      <view
+        class="goods glass"
+        wx:for="{{goods}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="goDetail"
+        hover-class="goods--press"
+      >
+        <view class="goods__media img-fallback">
+          <image class="goods__img" src="{{item.image}}" mode="aspectFill" lazy-load></image>
+          <view class="goods__tag {{item.tagGold ? 'tag tag--gold' : 'tag'}}" wx:if="{{item.tag}}">{{item.tag}}</view>
+        </view>
+        <view class="goods__body">
+          <view class="goods__name">{{item.name}}</view>
+          <view class="goods__sub text-faint">{{item.subtitle}}</view>
+          <view class="goods__foot">
+            <view class="price">
+              <text class="price__sym">¥</text>
+              <text class="price__int">{{item.priceInt}}</text>
+              <text class="price__dec">{{item.priceDec}}</text>
+            </view>
+            <view class="goods__meta">
+              <text class="goods__sales">已售 {{item.salesText}}</text>
+              <view class="add-btn" data-id="{{item.id}}" catchtap="onAdd">
+                <view class="ico ico-28 ico-plus"></view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty" wx:if="{{goods.length === 0}}">
+      <view class="empty__icon">∅</view>
+      <view class="empty__title">没有找到相关商品</view>
+      <view class="empty__desc">换个关键词，或切换到「全部」分类看看</view>
+    </view>
+
+    <view class="footnote">— 余客严选 · 顺丰包邮 · 7 天无理由 —</view>
+  </view>
+</view>

@@ -1,0 +1,335 @@
+/* ============================================================
+   app.wxss —— 全局设计系统（液态玻璃 / 极简 / 高级商务）
+   ============================================================ */
+
+/* ---------- 设计令牌 ---------- */
+page {
+  --bg: #07080B;
+  --bg-soft: #0C0E13;
+  --glass: linear-gradient(155deg, rgba(255, 255, 255, .085), rgba(255, 255, 255, .028));
+  --glass-hi: linear-gradient(155deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .05));
+  --line: rgba(255, 255, 255, .12);
+  --line-hi: rgba(255, 255, 255, .22);
+  --text: #F3F6FA;
+  --text-dim: #A7B0BE;
+  --text-faint: #6B7484;
+  --accent: #3D8BFF;
+  --accent-soft: #6FAAFF;
+  --accent-deep: #1E5ED6;
+  --r-lg: 32rpx;
+  --r-md: 24rpx;
+  --r-sm: 16rpx;
+  --r-pill: 999rpx;
+
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', Helvetica, sans-serif;
+  font-size: 28rpx;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+view, text, scroll-view, image, input, textarea, button { box-sizing: border-box; }
+
+/* ---------- 环境背景（光斑） ---------- */
+.bg {
+  position: fixed;
+  top: 0; right: 0; bottom: 0; left: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.orb { position: absolute; border-radius: 50%; }
+.orb-a {
+  width: 820rpx; height: 820rpx; top: -320rpx; left: -220rpx;
+  background: radial-gradient(circle at 35% 35%, rgba(61, 139, 255, .40), rgba(61, 139, 255, 0) 68%);
+}
+.orb-b {
+  width: 720rpx; height: 720rpx; top: 620rpx; right: -280rpx;
+  background: radial-gradient(circle at 50% 50%, rgba(10, 182, 255, .28), rgba(10, 182, 255, 0) 70%);
+}
+.orb-c {
+  width: 900rpx; height: 620rpx; bottom: -240rpx; left: -120rpx;
+  background: radial-gradient(circle at 50% 50%, rgba(28, 72, 158, .26), rgba(28, 72, 158, 0) 72%);
+}
+
+/* ---------- 玻璃材质 ---------- */
+.glass {
+  background: var(--glass);
+  border: 2rpx solid var(--line);
+  border-radius: var(--r-lg);
+  backdrop-filter: blur(30px) saturate(180%);
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  box-shadow: inset 0 2rpx 0 rgba(255, 255, 255, .18), 0 24rpx 48rpx -24rpx rgba(0, 0, 0, .8);
+}
+.glass-soft {
+  background: rgba(255, 255, 255, .045);
+  border: 2rpx solid rgba(255, 255, 255, .09);
+  border-radius: var(--r-md);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+}
+.glass-hi {
+  background: var(--glass-hi);
+  border: 2rpx solid var(--line-hi);
+  border-radius: var(--r-lg);
+  backdrop-filter: blur(34px) saturate(190%);
+  -webkit-backdrop-filter: blur(34px) saturate(190%);
+  box-shadow: inset 0 2rpx 0 rgba(255, 255, 255, .26), 0 32rpx 64rpx -28rpx rgba(0, 0, 0, .85);
+}
+
+/* ---------- 自定义导航栏 ---------- */
+.navbar {
+  position: fixed;
+  top: 0; right: 0; left: 0;
+  z-index: 100;
+  background: linear-gradient(180deg, rgba(10, 12, 17, .92), rgba(10, 12, 17, .62));
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  border-bottom: 2rpx solid rgba(255, 255, 255, .07);
+}
+.navbar__inner {
+  height: 88rpx;
+  padding: 0 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.navbar__title {
+  font-size: 32rpx;
+  font-weight: 600;
+  letter-spacing: -0.5rpx;
+}
+.navbar__back {
+  width: 64rpx; height: 64rpx;
+  margin-left: -14rpx;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(255, 255, 255, .07);
+  border: 2rpx solid var(--line);
+}
+.navbar__back--icon {
+  width: 20rpx; height: 20rpx;
+  border-left: 4rpx solid var(--text);
+  border-bottom: 4rpx solid var(--text);
+  transform: rotate(45deg);
+  margin-left: 6rpx;
+}
+.navbar__spacer { width: 64rpx; }
+
+/* ---------- 页面容器 ---------- */
+.page {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding-bottom: 220rpx;   /* 给 tabBar 留出空间 */
+}
+.page--nocap { padding-bottom: 60rpx; }
+.wrap { padding: 0 32rpx; }
+
+/* 区块标题 */
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 4rpx 24rpx;
+}
+.sec-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  letter-spacing: -0.8rpx;
+}
+.sec-more {
+  font-size: 24rpx;
+  color: var(--text-faint);
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12rpx;
+  font-size: 22rpx;
+  letter-spacing: 2rpx;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  padding: 8rpx 20rpx;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, .05);
+  border: 2rpx solid rgba(255, 255, 255, .1);
+}
+.dot {
+  width: 12rpx; height: 12rpx; border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 8rpx rgba(61, 139, 255, .16);
+}
+
+/* ---------- 按钮 ---------- */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  height: 96rpx;
+  padding: 0 40rpx;
+  border-radius: var(--r-pill);
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--glass);
+  border: 2rpx solid var(--line);
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  box-shadow: inset 0 2rpx 0 rgba(255, 255, 255, .2);
+  transition: opacity .2s, transform .2s;
+}
+.btn--primary {
+  background: linear-gradient(180deg, rgba(85, 152, 255, .98), rgba(30, 94, 214, .98));
+  border-color: rgba(150, 190, 255, .45);
+  box-shadow: inset 0 2rpx 0 rgba(255, 255, 255, .35), 0 20rpx 40rpx -18rpx rgba(30, 94, 214, .8);
+}
+.btn--ghost { background: rgba(255, 255, 255, .05); }
+.btn--sm { height: 72rpx; padding: 0 28rpx; font-size: 26rpx; }
+.btn--block { width: 100%; }
+.btn:active { opacity: .82; transform: scale(.985); }
+.btn--disabled { opacity: .4; }
+
+/* ---------- 价格 ---------- */
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: 4rpx;
+  font-weight: 600;
+  letter-spacing: -0.5rpx;
+}
+.price__sym { font-size: 22rpx; color: var(--accent-soft); }
+.price__int { font-size: 38rpx; line-height: 1; }
+.price__dec { font-size: 24rpx; color: var(--accent-soft); }
+.price--lg .price__int { font-size: 56rpx; }
+.price--sm .price__int { font-size: 30rpx; }
+.price-origin {
+  font-size: 22rpx;
+  color: var(--text-faint);
+  text-decoration: line-through;
+  margin-left: 12rpx;
+}
+
+/* ---------- 标签 / 徽章 ---------- */
+.tag {
+  display: inline-block;
+  font-size: 20rpx;
+  letter-spacing: 1rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 10rpx;
+  color: var(--accent-soft);
+  background: rgba(61, 139, 255, .14);
+  border: 2rpx solid rgba(61, 139, 255, .28);
+}
+.tag--gold {
+  color: #FFD27A;
+  background: rgba(255, 200, 90, .12);
+  border-color: rgba(255, 200, 90, .3);
+}
+.badge {
+  min-width: 32rpx;
+  height: 32rpx;
+  padding: 0 8rpx;
+  border-radius: 999rpx;
+  background: var(--accent);
+  color: #fff;
+  font-size: 20rpx;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ---------- 空状态 ---------- */
+.empty {
+  padding: 140rpx 60rpx;
+  text-align: center;
+}
+.empty__icon {
+  width: 140rpx; height: 140rpx;
+  margin: 0 auto 32rpx;
+  border-radius: 40rpx;
+  background: rgba(255, 255, 255, .04);
+  border: 2rpx solid var(--line);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 52rpx;
+  color: var(--text-faint);
+}
+.empty__title { font-size: 30rpx; font-weight: 600; }
+.empty__desc { font-size: 24rpx; color: var(--text-faint); margin-top: 10rpx; }
+
+/* ---------- 通用排布 ---------- */
+.row { display: flex; align-items: center; }
+.row--between { justify-content: space-between; }
+.mt-16 { margin-top: 16rpx; }
+.mt-24 { margin-top: 24rpx; }
+.mt-32 { margin-top: 32rpx; }
+.text-dim { color: var(--text-dim); }
+.text-faint { color: var(--text-faint); }
+.hairline { height: 2rpx; background: rgba(255, 255, 255, .08); }
+
+/* 图片占位兜底（网络图加载失败也保持体面） */
+.img-fallback {
+  background: linear-gradient(145deg, #161C26, #0B0E13);
+}
+
+/* ---------- 图标库（内联 SVG，零图片依赖） ---------- */
+.ico {
+  display: block;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  flex-shrink: 0;
+}
+.ico-24 { width: 24rpx; height: 24rpx; }
+.ico-28 { width: 28rpx; height: 28rpx; }
+.ico-32 { width: 32rpx; height: 32rpx; }
+.ico-40 { width: 40rpx; height: 40rpx; }
+.ico-48 { width: 48rpx; height: 48rpx; }
+.ico-56 { width: 56rpx; height: 56rpx; }
+
+.ico-search {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A7B0BE' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.6'/%3E%3Cpath d='M16.2 16.2l4.3 4.3'/%3E%3C/svg%3E");
+}
+.ico-arrow {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A7B0BE' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h13M13 6l6 6-6 6'/%3E%3C/svg%3E");
+}
+.ico-chevron {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B7484' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.5 5.5l6.5 6.5-6.5 6.5'/%3E%3C/svg%3E");
+}
+.ico-plus {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 5.5v13M5.5 12h13'/%3E%3C/svg%3E");
+}
+.ico-plus--dim {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A7B0BE' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 5.5v13M5.5 12h13'/%3E%3C/svg%3E");
+}
+.ico-minus {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A7B0BE' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M5.5 12h13'/%3E%3C/svg%3E");
+}
+.ico-check {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6.5L9 17.5l-5-5'/%3E%3C/svg%3E");
+}
+.ico-trash {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B7484' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M9 7V4.6h6V7M6.2 7l1 13h9.6l1-13'/%3E%3C/svg%3E");
+}
+.ico-pin {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233D8BFF' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21.5s7-6.6 7-11.1A7 7 0 1 0 5 10.4c0 4.5 7 11.1 7 11.1z'/%3E%3Ccircle cx='12' cy='10.2' r='2.6'/%3E%3C/svg%3E");
+}
+.ico-shield {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236FAAFF' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 3v6c0 4.6-3 7.9-7 9.2C8 19.9 5 16.6 5 12V6z'/%3E%3Cpath d='M9.2 12.1l2 2 3.8-3.9'/%3E%3C/svg%3E");
+}
+.ico-clock {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B7484' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.6'/%3E%3Cpath d='M12 7.4V12l3.1 2'/%3E%3C/svg%3E");
+}
+.ico-close {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A7B0BE' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6.5 6.5l11 11M17.5 6.5l-11 11'/%3E%3C/svg%3E");
+}
+.ico-cart {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A7B0BE' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 8h15l-1.4 11.2a2 2 0 0 1-2 1.8H7.9a2 2 0 0 1-2-1.8z'/%3E%3Cpath d='M9 8V6.4a3 3 0 0 1 6 0V8'/%3E%3C/svg%3E");
+}
+.ico-order {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A7B0BE' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4.5' y='3' width='15' height='18' rx='2.4'/%3E%3Cpath d='M8.5 8.5h7M8.5 12.5h7M8.5 16.5h4'/%3E%3C/svg%3E");
+}
+.ico-truck {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236FAAFF' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7h10v9H3z'/%3E%3Cpath d='M13 10h4l3 3v3h-7z'/%3E%3Ccircle cx='7' cy='18' r='1.8'/%3E%3Ccircle cx='17' cy='18' r='1.8'/%3E%3C/svg%3E");
+}

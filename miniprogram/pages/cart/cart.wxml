@@ -1,0 +1,102 @@
+<!-- pages/cart/cart.wxml —— 购物车 -->
+<view class="bg">
+  <view class="orb orb-a"></view>
+  <view class="orb orb-c"></view>
+</view>
+
+<view class="navbar">
+  <view class="navbar__inner" style="padding-top:{{navH - 44}}px; height:{{navH}}px;">
+    <text class="navbar__title">购物车</text>
+    <text class="cart-head">共 {{cartCount}} 件</text>
+  </view>
+</view>
+
+<view class="page" style="padding-top:{{navH}}px;">
+  <view class="wrap">
+
+    <!-- 有商品 -->
+    <block wx:if="{{items.length > 0}}">
+      <view class="cart-list">
+        <view class="cart-item glass" wx:for="{{items}}" wx:key="key">
+          <!-- 勾选 -->
+          <view
+            class="check {{item.checked ? 'check--on' : ''}}"
+            data-key="{{item.key}}"
+            data-checked="{{item.checked}}"
+            catchtap="onCheck"
+          >
+            <view class="ico ico-24 ico-check" wx:if="{{item.checked}}"></view>
+          </view>
+
+          <!-- 图片 -->
+          <view class="cart-item__media img-fallback" data-id="{{item.id}}" catchtap="goDetail">
+            <image class="cart-item__img" src="{{item.image}}" mode="aspectFill" lazy-load></image>
+          </view>
+
+          <!-- 信息 -->
+          <view class="cart-item__body">
+            <view class="cart-item__name" data-id="{{item.id}}" catchtap="goDetail">{{item.name}}</view>
+            <view class="cart-item__spec">{{item.spec}}</view>
+            <view class="cart-item__foot">
+              <view class="price price--sm">
+                <text class="price__sym">¥</text>
+                <text class="price__int">{{item.priceInt}}</text>
+                <text class="price__dec">{{item.priceDec}}</text>
+              </view>
+              <view class="qty">
+                <view class="qty__btn" data-key="{{item.key}}" data-delta="-1" catchtap="onQty">
+                  <view class="ico ico-24 ico-minus"></view>
+                </view>
+                <text class="qty__num">{{item.qty}}</text>
+                <view class="qty__btn qty__btn--on" data-key="{{item.key}}" data-delta="1" catchtap="onQty">
+                  <view class="ico ico-24 ico-plus"></view>
+                </view>
+              </view>
+            </view>
+          </view>
+
+          <!-- 删除 -->
+          <view class="cart-item__del" data-key="{{item.key}}" data-name="{{item.name}}" catchtap="onRemove">
+            <view class="ico ico-28 ico-trash"></view>
+          </view>
+        </view>
+      </view>
+
+      <view class="tip glass-soft">
+        <view class="ico ico-28 ico-truck"></view>
+        <text>单笔满 300 元顺丰包邮，未满收取 15 元运费</text>
+      </view>
+    </block>
+
+    <!-- 空状态 -->
+    <view class="empty" wx:else>
+      <view class="empty__icon">∅</view>
+      <view class="empty__title">购物车还是空的</view>
+      <view class="empty__desc">挑几件经得起长期使用的好物吧</view>
+      <view class="btn btn--primary empty__btn" bindtap="goHome">去逛逛</view>
+    </view>
+  </view>
+</view>
+
+<!-- 底部结算栏（位于悬浮 tabBar 之上） -->
+<view class="settle" wx:if="{{items.length > 0}}">
+  <view class="settle__inner glass-hi">
+    <view class="settle__all" bindtap="onCheckAll">
+      <view class="check {{allChecked ? 'check--on' : ''}}">
+        <view class="ico ico-24 ico-check" wx:if="{{allChecked}}"></view>
+      </view>
+      <text class="settle__all-text">全选</text>
+    </view>
+    <view class="settle__sum">
+      <view class="price">
+        <text class="price__sym">¥</text>
+        <text class="price__int">{{totalInt}}</text>
+        <text class="price__dec">{{totalDec}}</text>
+      </view>
+      <text class="settle__hint">已选 {{checkedQty}} 件</text>
+    </view>
+    <view class="btn btn--primary settle__btn {{checkedQty === 0 ? 'btn--disabled' : ''}}" bindtap="goCheckout">
+      去结算
+    </view>
+  </view>
+</view>

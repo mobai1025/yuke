@@ -1,0 +1,82 @@
+<!-- pages/profile/profile.wxml —— 个人中心 -->
+<view class="bg">
+  <view class="orb orb-a"></view>
+  <view class="orb orb-c"></view>
+</view>
+
+<view class="navbar">
+  <view class="navbar__inner" style="padding-top:{{navH - 44}}px; height:{{navH}}px;">
+    <text class="navbar__title">我的</text>
+    <view class="navbar__spacer"></view>
+  </view>
+</view>
+
+<view class="page" style="padding-top:{{navH}}px;">
+  <view class="wrap">
+
+    <!-- 用户卡 -->
+    <view class="profile glass-hi">
+      <view class="profile__top">
+        <view class="avatar">{{user.avatarText}}</view>
+        <view class="profile__main">
+          <view class="profile__name">{{user.nickName}}</view>
+          <view class="profile__level">
+            <text class="tag tag--gold">{{user.level}}</text>
+            <text class="profile__since">since 2018</text>
+          </view>
+        </view>
+      </view>
+      <view class="profile__stats">
+        <view class="ps" data-url="/pages/orders/orders" bindtap="goTab">
+          <text class="ps__num">{{stats.total}}</text>
+          <text class="ps__label">全部订单</text>
+        </view>
+        <view class="ps" data-url="/pages/orders/orders" bindtap="goTab">
+          <text class="ps__num">{{stats.unpaid}}</text>
+          <text class="ps__label">待付款</text>
+        </view>
+        <view class="ps" data-url="/pages/orders/orders" bindtap="goTab">
+          <text class="ps__num">{{stats.paid}}</text>
+          <text class="ps__label">待发货</text>
+        </view>
+        <view class="ps" data-url="/pages/cart/cart" bindtap="goTab">
+          <text class="ps__num">{{cartCount}}</text>
+          <text class="ps__label">购物车</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 功能列表 -->
+    <view class="cell-group glass">
+      <view class="cell" data-url="/pages/orders/orders" bindtap="goTab" hover-class="cell--press">
+        <view class="cell__ic"><view class="ico ico-28 ico-order"></view></view>
+        <text class="cell__label">我的订单</text>
+        <text class="cell__extra">{{stats.total}} 笔</text>
+        <view class="ico ico-28 ico-chevron"></view>
+      </view>
+
+      <view class="cell" bindtap="onAddress" hover-class="cell--press">
+        <view class="cell__ic"><view class="ico ico-28 ico-pin"></view></view>
+        <text class="cell__label">收货地址</text>
+        <text class="cell__extra">{{addressText}}</text>
+        <view class="ico ico-28 ico-chevron"></view>
+      </view>
+
+      <view class="cell" bindtap="onContact" hover-class="cell--press">
+        <view class="cell__ic"><view class="ico ico-28 ico-shield"></view></view>
+        <text class="cell__label">联系客服</text>
+        <text class="cell__extra">工作日 10:00–19:00</text>
+        <view class="ico ico-28 ico-chevron"></view>
+      </view>
+
+      <view class="cell" bindtap="onAbout" hover-class="cell--press">
+        <view class="cell__ic"><view class="ico ico-28 ico-clock"></view></view>
+        <text class="cell__label">关于余客严选</text>
+        <text class="cell__extra">{{version}}</text>
+        <view class="ico ico-28 ico-chevron"></view>
+      </view>
+    </view>
+
+    <view class="footnote">余客严选 · 实物试用 30 天以上才上架</view>
+  </view>
+</view>

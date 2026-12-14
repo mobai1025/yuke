@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>余客严选 · 小程序高保真原型（液态玻璃）</title>
+<meta name="description" content="微信购物下单小程序的高保真交互原型：液态玻璃 UI、简约极简、高级商务感。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   设计令牌 —— 液态玻璃 / 极简 / 高级商务
+   ============================================================ */
+:root{
+  --bg:#07080B; --bg-soft:#0C0E13;
+  --glass:linear-gradient(155deg,rgba(255,255,255,.085),rgba(255,255,255,.028));
+  --glass-hi:linear-gradient(155deg,rgba(255,255,255,.14),rgba(255,255,255,.05));
+  --line:rgba(255,255,255,.12); --line-hi:rgba(255,255,255,.22);
+  --text:#F3F6FA; --dim:#A7B0BE; --faint:#6B7484;
+  --accent:#3D8BFF; --accent-soft:#6FAAFF; --accent-deep:#1E5ED6;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --font:'Manrope','PingFang SC',-apple-system,system-ui,sans-serif;
+  --font-d:'Outfit','Manrope','PingFang SC',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:var(--font);
+  background:#040507;
+  color:var(--text);
+  min-height:100vh;
+  padding:38px 20px 60px;
+  display:flex; flex-direction:column; align-items:center;
+  gap:30px;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+/* 页面环境光 */
+body::before{
+  content:''; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(circle at 18% 8%, rgba(61,139,255,.22), rgba(61,139,255,0) 45%),
+    radial-gradient(circle at 84% 78%, rgba(10,182,255,.14), rgba(10,182,255,0) 50%),
+    radial-gradient(circle at 50% 110%, rgba(28,72,158,.18), rgba(28,72,158,0) 55%);
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,textarea{font-family:inherit}
+
+/* ============================================================
+   页面头部
+   ============================================================ */
+.head{ text-align:center; max-width:660px; }
+.head__kicker{
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:11px; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--dim); padding:6px 14px; border-radius:999px;
+  background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1);
+}
+.head__kicker i{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(61,139,255,.2)}
+.head h1{
+  font-family:var(--font-d); font-weight:500;
+  font-size:clamp(22px,3.4vw,32px); letter-spacing:-.02em;
+  margin:16px 0 10px;
+}
+.head h1 em{font-style:normal;color:var(--accent-soft)}
+.head p{font-size:14px;color:var(--dim);line-height:1.7}
+
+/* 屏幕切换按钮 */
+.switcher{
+  display:flex; flex-wrap:wrap; gap:8px; justify-content:center;
+  padding:8px; border-radius:999px;
+  background:rgba(255,255,255,.045);
+  border:1px solid rgba(255,255,255,.09);
+  -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px);
+}
+.switcher button{
+  font-size:13px; font-weight:500; color:var(--dim);
+  padding:9px 18px; border-radius:999px;
+  transition:all .28s var(--ease);
+}
+.switcher button:hover{color:var(--text);background:rgba(255,255,255,.06)}
+.switcher button.on{
+  color:#fff;
+  background:linear-gradient(180deg,rgba(85,152,255,.95),rgba(30,94,214,.95));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 18px -8px rgba(30,94,214,.9);
+}
+
+/* ============================================================
+   手机外壳
+   ============================================================ */
+.phone{
+  position:relative;
+  width:390px; height:844px;
+  border-radius:52px;
+  padding:12px;
+  background:linear-gradient(160deg,#1B1F27,#0A0C11 42%,#15181F);
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.18),
+    0 60px 120px -50px rgba(0,0,0,.95),
+    0 0 0 1px rgba(0,0,0,.6);
+}
+.phone::after{ /* 灵动岛 */
+  content:''; position:absolute; top:22px; left:50%; transform:translateX(-50%);
+  width:104px; height:26px; border-radius:999px;
+  background:#05060A; border:1px solid rgba(255,255,255,.08);
+  z-index:20;
+}
+.screen{
+  position:relative;
+  width:100%; height:100%;
+  border-radius:41px;
+  overflow:hidden;
+  background:var(--bg);
+  display:flex; flex-direction:column;
+}
+/* 屏内环境光 */
+.screen::before{
+  content:''; position:absolute; inset:0; pointer-events:none; z-index:0;
+  background:
+    radial-gradient(circle at 10% -6%, rgba(61,139,255,.34), rgba(61,139,255,0) 42%),
+    radial-gradient(circle at 92% 34%, rgba(10,182,255,.22), rgba(10,182,255,0) 46%),
+    radial-gradient(circle at 20% 104%, rgba(28,72,158,.24), rgba(28,72,158,0) 48%);
+}
+/* 状态栏 */
+.statusbar{
+  position:relative; z-index:3;
+  height:44px; flex-shrink:0;
+  padding:0 26px;
+  display:flex; align-items:center; justify-content:space-between;
+  font-size:13px; font-weight:600; letter-spacing:.01em;
+  color:#fff;
+}
+.statusbar__right{display:flex;align-items:center;gap:5px;font-size:11px;letter-spacing:.06em;color:rgba(255,255,255,.75)}
+.statusbar__bat{width:20px;height:10px;border:1px solid rgba(255,255,255,.6);border-radius:3px;position:relative}
+.statusbar__bat::after{content:'';position:absolute;inset:1.5px;right:6px;background:#fff;border-radius:1px}
+
+/* 页面滚动区 */
+.view{
+  position:relative; z-index:2;
+  flex:1; overflow-y:auto; overflow-x:hidden;
+  padding:0 16px 150px;
+  scrollbar-width:none;
+}
+.view::-webkit-scrollbar{display:none}
+.view--flush{padding-left:0;padding-right:0}
+.view--padtab{padding-bottom:150px}
+
+/* 顶部导航条 */
+.navbar{
+  position:relative; z-index:4;
+  height:48px; flex-shrink:0;
+  padding:0 16px;
+  display:flex; align-items:center; gap:12px;
+  background:linear-gradient(180deg,rgba(10,12,17,.9),rgba(10,12,17,.5));
+  -webkit-backdrop-filter:blur(24px) saturate(180%); backdrop-filter:blur(24px) saturate(180%);
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+.navbar__title{font-size:16px;font-weight:600;letter-spacing:-.01em}
+.navbar__back{
+  width:32px;height:32px;border-radius:50%;margin-left:-6px;
+  display:grid;place-items:center;
+  background:rgba(255,255,255,.07);border:1px solid var(--line);
+}
+.navbar__back i{width:9px;height:9px;border-left:2px solid var(--text);border-bottom:2px solid var(--text);transform:rotate(45deg);margin-left:3px}
+.navbar__spacer{width:32px}
+.navbar__right{margin-left:auto;display:flex;align-items:center;gap:10px}
+
+/* 品牌 */
+.brand{display:flex;align-items:center;gap:9px}
+.brand__mark{
+  width:32px;height:32px;border-radius:10px;display:grid;place-items:center;
+  font-size:15px;font-weight:600;color:#fff;
+  background:linear-gradient(150deg,rgba(61,139,255,.95),rgba(10,182,255,.7));
+  border:1px solid rgba(160,200,255,.4);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 5px 11px -5px rgba(30,94,214,.85);
+}
+.brand__name{font-size:15px;font-weight:600;line-height:1.2}
+.brand__sub{display:block;font-size:9px;letter-spacing:.16em;color:var(--faint);font-weight:400;margin-top:1px}
+.iconbtn{
+  position:relative;width:32px;height:32px;border-radius:50%;
+  display:grid;place-items:center;
+  background:rgba(255,255,255,.06);border:1px solid var(--line);
+}
+.iconbtn__badge{
+  position:absolute;top:-4px;right:-5px;min-width:15px;height:15px;padding:0 4px;
+  border-radius:999px;font-size:10px;line-height:15px;text-align:center;color:#fff;
+  background:linear-gradient(180deg,#5598FF,#1E5ED6);
+  border:1px solid rgba(255,255,255,.3);
+}
+
+/* ============================================================
+   通用组件
+   ============================================================ */
+.glass{
+  background:var(--glass);
+  border:1px solid var(--line);
+  border-radius:16px;
+  -webkit-backdrop-filter:blur(24px) saturate(180%);
+  backdrop-filter:blur(24px) saturate(180%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 16px 32px -18px rgba(0,0,0,.85);
+}
+.glass-hi{
+  background:var(--glass-hi);
+  border:1px solid var(--line-hi);
+  border-radius:18px;
+  -webkit-backdrop-filter:blur(28px) saturate(190%);
+  backdrop-filter:blur(28px) saturate(190%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 22px 44px -22px rgba(0,0,0,.9);
+}
+.glass-soft{
+  background:rgba(255,255,255,.045);
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:14px;
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  backdrop-filter:blur(18px) saturate(160%);
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
+  padding:4px 11px;border-radius:999px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(61,139,255,.18)}
+.tag{
+  display:inline-block;font-size:10px;letter-spacing:.05em;
+  padding:2px 8px;border-radius:6px;color:var(--accent-soft);
+  background:rgba(61,139,255,.14);border:1px solid rgba(61,139,255,.28);
+}
+.tag--gold{color:#FFD27A;background:rgba(255,200,90,.12);border-color:rgba(255,200,90,.3)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  height:44px;padding:0 20px;border-radius:999px;
+  font-size:14px;font-weight:600;color:var(--text);
+  background:var(--glass);border:1px solid var(--line);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2);
+  transition:transform .24s var(--ease),opacity .24s var(--ease);
+}
+.btn:active{transform:scale(.975);opacity:.85}
+.btn--primary{
+  background:linear-gradient(180deg,rgba(85,152,255,.98),rgba(30,94,214,.98));
+  border-color:rgba(150,190,255,.45);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 26px -12px rgba(30,94,214,.85);
+}
+.btn--block{width:100%}
+.btn--sm{height:34px;padding:0 16px;font-size:12.5px}
+.btn--dim{opacity:.4;pointer-events:none}
+.price{display:inline-flex;align-items:baseline;gap:1px;font-weight:600;letter-spacing:-.01em}
+.price__sym{font-size:11px;color:var(--accent-soft)}
+.price__int{font-size:19px;line-height:1}
+.price__dec{font-size:12px;color:var(--accent-soft)}
+.price--lg .price__int{font-size:28px}
+.price--sm .price__int{font-size:15px}
+.price-origin{font-size:11px;color:var(--faint);text-decoration:line-through;margin-left:6px}
+.hairline{height:1px;background:rgba(255,255,255,.08)}
+.empty{padding:70px 30px;text-align:center}
+.empty__icon{
+  width:70px;height:70px;margin:0 auto 16px;border-radius:20px;
+  display:grid;place-items:center;font-size:26px;color:var(--faint);
+  background:rgba(255,255,255,.04);border:1px solid var(--line);
+}
+.empty__title{font-size:15px;font-weight:600}
+.empty__desc{font-size:12px;color:var(--faint);margin-top:5px}
+.empty__btn{margin-top:18px;width:160px}
+
+/* 图标（内联 SVG） */
+.ico{display:block;background-repeat:no-repeat;background-position:center;background-size:100% 100%;flex-shrink:0}
+.ico-12{width:12px;height:12px}.ico-14{width:14px;height:14px}.ico-16{width:16px;height:16px}
+.ico-18{width:18px;height:18px}.ico-20{width:20px;height:20px}.ico-22{width:22px;height:22px}.ico-28{width:28px;height:28px}
+.ico-search{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A7B0BE' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.6'/%3E%3Cpath d='M16.2 16.2l4.3 4.3'/%3E%3C/svg%3E")}
+.ico-chevron{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B7484' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.5 5.5l6.5 6.5-6.5 6.5'/%3E%3C/svg%3E")}
+.ico-plus{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 5.5v13M5.5 12h13'/%3E%3C/svg%3E")}
+.ico-minus{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A7B0BE' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M5.5 12h13'/%3E%3C/svg%3E")}
+.ico-check{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6.5L9 17.5l-5-5'/%3E%3C/svg%3E")}
+.ico-trash{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B7484' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M9 7V4.6h6V7M6.2 7l1 13h9.6l1-13'/%3E%3C/svg%3E")}
+.ico-pin{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233D8BFF' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21.5s7-6.6 7-11.1A7 7 0 1 0 5 10.4c0 4.5 7 11.1 7 11.1z'/%3E%3Ccircle cx='12' cy='10.2' r='2.6'/%3E%3C/svg%3E")}
+.ico-shield{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236FAAFF' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l7 3v6c0 4.6-3 7.9-7 9.2C8 19.9 5 16.6 5 12V6z'/%3E%3Cpath d='M9.2 12.1l2 2 3.8-3.9'/%3E%3C/svg%3E")}
+.ico-clock{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B7484' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.6'/%3E%3Cpath d='M12 7.4V12l3.1 2'/%3E%3C/svg%3E")}
+.ico-close{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A7B0BE' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6.5 6.5l11 11M17.5 6.5l-11 11'/%3E%3C/svg%3E")}
+.ico-cart{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A7B0BE' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 8h15l-1.4 11.2a2 2 0 0 1-2 1.8H7.9a2 2 0 0 1-2-1.8z'/%3E%3Cpath d='M9 8V6.4a3 3 0 0 1 6 0V8'/%3E%3C/svg%3E")}
+.ico-cart--w{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 8h15l-1.4 11.2a2 2 0 0 1-2 1.8H7.9a2 2 0 0 1-2-1.8z'/%3E%3Cpath d='M9 8V6.4a3 3 0 0 1 6 0V8'/%3E%3C/svg%3E")}
+.ico-truck{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236FAAFF' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7h10v9H3z'/%3E%3Cpath d='M13 10h4l3 3v3h-7z'/%3E%3Ccircle cx='7' cy='18' r='1.8'/%3E%3Ccircle cx='17' cy='18' r='1.8'/%3E%3C/svg%3E")}
+.ico-order{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A7B0BE' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4.5' y='3' width='15' height='18' rx='2.4'/%3E%3Cpath d='M8.5 8.5h7M8.5 12.5h7M8.5 16.5h4'/%3E%3C/svg%3E")}
+.ico-home{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B7484' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7.6' height='7.6' rx='2.2'/%3E%3Crect x='13.4' y='3' width='7.6' height='7.6' rx='2.2'/%3E%3Crect x='3' y='13.4' width='7.6' height='7.6' rx='2.2'/%3E%3Crect x='13.4' y='13.4' width='7.6' height='7.6' rx='2.2'/%3E%3C/svg%3E")}
+.ico-home--on{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233D8BFF' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7.6' height='7.6' rx='2.2'/%3E%3Crect x='13.4' y='3' width='7.6' height='7.6' rx='2.2'/%3E%3Crect x='3' y='13.4' width='7.6' height='7.6' rx='2.2'/%3E%3Crect x='13.4' y='13.4' width='7.6' height='7.6' rx='2.2'/%3E%3C/svg%3E")}
+.ico-cart--on{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233D8BFF' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 8h15l-1.4 11.2a2 2 0 0 1-2 1.8H7.9a2 2 0 0 1-2-1.8z'/%3E%3Cpath d='M9 8V6.4a3 3 0 0 1 6 0V8'/%3E%3C/svg%3E")}
+.ico-order--on{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233D8BFF' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4.5' y='3' width='15' height='18' rx='2.4'/%3E%3Cpath d='M8.5 8.5h7M8.5 12.5h7M8.5 16.5h4'/%3E%3C/svg%3E")}
+.ico-user{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B7484' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8.2' r='3.6'/%3E%3Cpath d='M4.6 20.4c.9-3.7 3.9-5.8 7.4-5.8s6.5 2.1 7.4 5.8'/%3E%3C/svg%3E")}
+.ico-user--on{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233D8BFF' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8.2' r='3.6'/%3E%3Cpath d='M4.6 20.4c.9-3.7 3.9-5.8 7.4-5.8s6.5 2.1 7.4 5.8'/%3E%3C/svg%3E")}
+
+/* 图片兜底 */
+.imgph{background:linear-gradient(145deg,#161C26,#0B0E13)}
+.imgph img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.92) contrast(1.04)}
+
+/* ============================================================
+   悬浮 tabBar
+   ============================================================ */
+.tabbar{
+  position:absolute; left:16px; right:16px; bottom:16px;
+  z-index:10; height:56px;
+  display:flex; align-items:center;
+  border-radius:999px;
+  background:linear-gradient(155deg,rgba(255,255,255,.13),rgba(255,255,255,.045));
+  border:1px solid rgba(255,255,255,.16);
+  -webkit-backdrop-filter:blur(30px) saturate(190%); backdrop-filter:blur(30px) saturate(190%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 18px 36px -16px rgba(0,0,0,.9);
+}
+.tabbar.hide{display:none}
+.tabbar__item{
+  position:relative;flex:1;height:100%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+}
+.tabbar__item .ico{width:22px;height:22px;transition:transform .28s var(--ease)}
+.tabbar__item.on .ico{transform:translateY(-1px) scale(1.06)}
+.tabbar__item span{font-size:10px;color:#6B7484;transition:color .26s var(--ease)}
+.tabbar__item.on span{color:#6FAAFF;font-weight:600}
+.tabbar__item.on::after{
+  content:'';position:absolute;bottom:7px;width:4px;height:4px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 6px rgba(61,139,255,.9);
+}
+.tabbar__badge{
+  position:absolute;top:6px;right:calc(50% - 20px);
+  min-width:15px;height:15px;padding:0 4px;border-radius:999px;
+  font-size:10px;line-height:15px;text-align:center;color:#fff;
+  background:linear-gradient(180deg,#5598FF,#1E5ED6);
+  border:1px solid rgba(255,255,255,.32);
+}
+
+/* ============================================================
+   视图 · 首页
+   ============================================================ */
+.hero{padding:20px 18px 18px;margin-top:12px}
+.hero__title{margin-top:12px;font-family:var(--font-d);font-size:23px;font-weight:500;line-height:1.32;letter-spacing:-.02em}
+.hero__hl{color:var(--accent-soft)}
+.hero__desc{margin-top:8px;font-size:12.5px;color:var(--dim);line-height:1.6}
+.hero__stats{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08);display:flex}
+.hero__stat{flex:1}
+.hero__stat+.hero__stat{border-left:1px solid rgba(255,255,255,.08);padding-left:12px}
+.hero__num{display:block;font-family:var(--font-d);font-size:19px;font-weight:600;letter-spacing:-.02em}
+.hero__num small{font-size:11px;color:var(--dim);font-weight:400;margin-left:2px}
+.hero__label{display:block;font-size:10.5px;color:var(--faint);margin-top:3px}
+
+.search{
+  margin-top:14px;height:48px;padding:0 16px;border-radius:999px;
+  display:flex;align-items:center;gap:9px;
+}
+.search input{flex:1;background:none;border:none;outline:none;font-size:13.5px;color:var(--text)}
+.search input::placeholder{color:var(--faint)}
+.chips{margin-top:14px;display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{
+  flex-shrink:0;height:34px;padding:0 16px;border-radius:999px;
+  display:flex;align-items:center;font-size:13px;color:var(--dim);
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);
+  transition:all .24s var(--ease);cursor:pointer;
+}
+.chip.on{
+  color:#fff;font-weight:600;
+  background:linear-gradient(180deg,rgba(85,152,255,.95),rgba(30,94,214,.95));
+  border-color:rgba(150,190,255,.45);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35);
+}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;margin:22px 0 12px}
+.sec-title{font-family:var(--font-d);font-size:17px;font-weight:500;letter-spacing:-.02em}
+.sec-more{font-size:11.5px;color:var(--faint)}
+
+.goods-list{display:flex;flex-direction:column;gap:13px}
+.goods{overflow:hidden;cursor:pointer;transition:transform .3s var(--ease)}
+.goods:active{transform:scale(.988)}
+.goods__media{position:relative;margin:6px 6px 0;border-radius:12px;overflow:hidden;height:190px}
+.goods__tag{position:absolute;top:10px;left:10px;background:rgba(10,12,17,.66);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.goods__body{padding:12px 14px 14px}
+.goods__name{font-size:15.5px;font-weight:600;letter-spacing:-.01em}
+.goods__sub{font-size:12px;color:var(--faint);margin-top:3px}
+.goods__foot{margin-top:11px;display:flex;align-items:flex-end;justify-content:space-between}
+.goods__sales{font-size:10.5px;color:var(--faint)}
+.addbtn{
+  width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(180deg,rgba(85,152,255,.95),rgba(30,94,214,.95));
+  border:1px solid rgba(150,190,255,.4);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 12px -6px rgba(30,94,214,.9);
+}
+.addbtn:active{transform:scale(.92)}
+.footnote{text-align:center;font-size:10.5px;color:var(--faint);letter-spacing:.1em;padding:26px 0 10px}
+
+/* ============================================================
+   视图 · 详情
+   ============================================================ */
+.gallery{position:relative;margin:12px 16px 0;border-radius:20px;overflow:hidden;height:290px;border:1px solid var(--line)}
+.gallery__img{width:100%;height:100%;object-fit:cover;filter:saturate(.92) contrast(1.04)}
+.gallery__nav{
+  position:absolute;inset:auto 0 12px 0;display:flex;justify-content:center;gap:5px;
+}
+.gallery__dot{width:6px;height:6px;border-radius:999px;background:rgba(255,255,255,.4)}
+.gallery__dot.on{width:20px;background:rgba(255,255,255,.95)}
+.gallery__thumb{
+  position:absolute;top:12px;right:12px;
+  display:flex;gap:6px;
+}
+.gallery__thumb i{
+  width:34px;height:34px;border-radius:10px;overflow:hidden;display:block;
+  border:1px solid rgba(255,255,255,.28);
+  background:linear-gradient(145deg,#161C26,#0B0E13);
+}
+.gallery__thumb i img{width:100%;height:100%;object-fit:cover}
+.gallery__thumb i.on{border-color:#6FAAFF;box-shadow:0 0 0 1px rgba(111,170,255,.6)}
+
+.detail-info{margin-top:14px;padding:16px}
+.detail-info__tags{display:flex;gap:5px;flex-wrap:wrap}
+.detail-info__name{margin-top:9px;font-family:var(--font-d);font-size:20px;font-weight:500;letter-spacing:-.02em;line-height:1.32}
+.detail-info__sub{font-size:12px;color:var(--faint);margin-top:5px}
+.detail-info__price{margin-top:13px;display:flex;align-items:baseline}
+.detail-info__sales{margin-left:auto;font-size:11px;color:var(--faint)}
+
+.promise{margin-top:11px;padding:12px 14px;display:flex;justify-content:space-between}
+.promise__item{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10.5px;color:var(--dim)}
+
+.block{margin-top:11px;padding:15px 16px}
+.block__head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:11px}
+.block__title{font-size:14px;font-weight:600}
+.block__val{font-size:11.5px;color:var(--accent-soft)}
+.specs{display:flex;flex-wrap:wrap;gap:8px}
+.spec{
+  min-width:84px;height:38px;padding:0 15px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;color:var(--dim);
+  background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);
+  transition:all .24s var(--ease);cursor:pointer;
+}
+.spec.on{
+  color:#fff;font-weight:600;
+  background:linear-gradient(180deg,rgba(85,152,255,.95),rgba(30,94,214,.95));
+  border-color:rgba(150,190,255,.45);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35);
+}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper__btn{
+  width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  background:rgba(255,255,255,.05);border:1px solid var(--line);
+}
+.stepper__btn--on{background:linear-gradient(180deg,rgba(85,152,255,.95),rgba(30,94,214,.95));border-color:rgba(150,190,255,.45)}
+.stepper__btn:active{transform:scale(.94)}
+.stepper__num{min-width:44px;text-align:center;font-size:16px;font-weight:600}
+.detail-text{font-size:13px;color:var(--dim);line-height:1.75}
+.feat{display:flex;align-items:center;gap:9px;margin-top:11px}
+.feat__ic{
+  width:20px;height:20px;border-radius:6px;display:grid;place-items:center;
+  background:rgba(61,139,255,.16);border:1px solid rgba(61,139,255,.3);
+}
+.feat__tx{font-size:12.5px;color:var(--dim)}
+
+.actionbar{
+  position:absolute;left:12px;right:12px;bottom:12px;z-index:10;
+  padding:10px;
+}
+.actionbar__inner{display:flex;align-items:center;gap:9px;padding:8px 10px}
+.actionbar__cart{width:48px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.actionbar__cart span{font-size:9.5px;color:var(--faint)}
+
+/* ============================================================
+   视图 · 购物车
+   ============================================================ */
+.cart-list{display:flex;flex-direction:column;gap:11px;margin-top:12px}
+.cart-item{position:relative;display:flex;align-items:center;gap:11px;padding:12px}
+.check{
+  width:22px;height:22px;border-radius:50%;flex-shrink:0;
+  display:grid;place-items:center;cursor:pointer;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.22);
+  transition:all .2s var(--ease);
+}
+.check.on{
+  background:linear-gradient(180deg,#5598FF,#1E5ED6);
+  border-color:rgba(150,190,255,.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35);
+}
+.check .ico{width:13px;height:13px}
+.cart-item__media{width:84px;height:84px;border-radius:12px;overflow:hidden;flex-shrink:0}
+.cart-item__body{flex:1;min-width:0}
+.cart-item__name{
+  font-size:13.5px;font-weight:600;line-height:1.35;padding-right:22px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.cart-item__spec{
+  margin-top:4px;font-size:11px;color:var(--faint);display:inline-block;
+  padding:1px 7px;border-radius:5px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);
+}
+.cart-item__foot{margin-top:10px;display:flex;align-items:center;justify-content:space-between}
+.cart-item__del{
+  position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;
+  display:grid;place-items:center;background:rgba(255,255,255,.04);cursor:pointer;
+}
+.tip{margin-top:13px;padding:11px 13px;display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--dim)}
+.settle{position:absolute;left:12px;right:12px;bottom:78px;z-index:9}
+.settle__inner{display:flex;align-items:center;gap:9px;padding:8px 10px 8px 12px}
+.settle__all{display:flex;align-items:center;gap:6px;cursor:pointer}
+.settle__all span{font-size:12px;color:var(--dim)}
+.settle__sum{margin-left:auto;text-align:right}
+.settle__hint{display:block;font-size:10px;color:var(--faint);margin-top:1px}
+
+/* ============================================================
+   视图 · 结算 / 订单 / 我的
+   ============================================================ */
+.addr{margin-top:14px;padding:14px}
+.addr__row{display:flex;align-items:center;gap:10px}
+.addr__ic{
+  width:30px;height:30px;border-radius:10px;display:grid;place-items:center;flex-shrink:0;
+  background:rgba(61,139,255,.14);border:1px solid rgba(61,139,255,.28);
+}
+.addr__line1{display:flex;align-items:center;gap:8px}
+.addr__name{font-size:14.5px;font-weight:600}
+.addr__phone{font-size:12.5px;color:var(--dim)}
+.addr__default{font-size:9.5px;color:var(--accent-soft);padding:1px 6px;border-radius:4px;background:rgba(61,139,255,.14);border:1px solid rgba(61,139,255,.3)}
+.addr__detail{margin-top:4px;font-size:12px;color:var(--dim);line-height:1.5}
+.addr__empty{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--dim);cursor:pointer}
+.addr__empty .grow{flex:1}
+.field{margin-bottom:11px}
+.field__label{display:block;font-size:11.5px;color:var(--faint);margin-bottom:5px}
+.field__input{
+  width:100%;padding:11px 12px;border-radius:10px;font-size:13.5px;color:var(--text);
+  background:rgba(255,255,255,.05);border:1px solid var(--line);outline:none;
+}
+.field__input::placeholder{color:var(--faint)}
+.field__input:focus{border-color:rgba(61,139,255,.6);box-shadow:0 0 0 3px rgba(61,139,255,.14)}
+.field__input.err{border-color:rgba(255,110,110,.6);background:rgba(255,90,90,.08)}
+textarea.field__input{resize:none;min-height:64px;line-height:1.6}
+.line-item{display:flex;align-items:center;gap:10px;padding:10px 0}
+.line-item+.line-item{border-top:1px solid rgba(255,255,255,.07)}
+.line-item__media{width:60px;height:60px;border-radius:10px;overflow:hidden;flex-shrink:0}
+.line-item__name{font-size:13px;font-weight:600;line-height:1.35}
+.line-item__spec{font-size:11px;color:var(--faint);margin-top:3px}
+.fee{display:flex;align-items:center;justify-content:space-between;padding:7px 0}
+.fee__label{font-size:13px;color:var(--dim)}
+.fee__val{font-size:13.5px}
+.fee__free{color:var(--accent-soft)}
+.fee--total{padding-top:11px}
+.fee--total .fee__label{font-size:14px;font-weight:600;color:var(--text)}
+.notice{margin-top:13px;font-size:10.5px;color:var(--faint);text-align:center;line-height:1.7}
+
+.filters{display:flex;gap:8px;overflow-x:auto;margin-top:12px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.order-list{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.order{padding:14px}
+.order__head{display:flex;align-items:center;justify-content:space-between;padding-bottom:11px;border-bottom:1px solid rgba(255,255,255,.07)}
+.order__no{font-size:11.5px;color:var(--faint);letter-spacing:.05em}
+.order__status{font-size:12.5px;font-weight:600}
+.order__status--unpaid{color:#FFC36B}
+.order__status--paid{color:var(--accent-soft)}
+.order__status--done{color:var(--dim)}
+.og{display:flex;align-items:center;gap:10px;padding:6px 0}
+.og__media{width:54px;height:54px;border-radius:9px;overflow:hidden;flex-shrink:0}
+.og__name{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.og__spec{font-size:10.5px;color:var(--faint);margin-top:2px}
+.order__foot{display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid rgba(255,255,255,.07)}
+.order__time{display:flex;align-items:center;gap:5px;font-size:10.5px;color:var(--faint)}
+.order__sum-label{font-size:11px;color:var(--faint);margin-right:5px}
+.order__actions{display:flex;justify-content:flex-end;gap:8px;margin-top:11px}
+.order__done{font-size:11px;color:var(--faint)}
+
+.profile{margin-top:14px;padding:18px 16px 4px}
+.profile__top{display:flex;align-items:center;gap:12px}
+.avatar{
+  width:56px;height:56px;border-radius:17px;display:grid;place-items:center;
+  font-family:var(--font-d);font-size:22px;font-weight:600;color:#fff;
+  background:linear-gradient(150deg,rgba(61,139,255,.95),rgba(10,182,255,.7));
+  border:1px solid rgba(160,200,255,.42);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 16px -7px rgba(30,94,214,.9);
+}
+.profile__name{font-family:var(--font-d);font-size:19px;font-weight:500;letter-spacing:-.02em}
+.profile__level{display:flex;align-items:center;gap:7px;margin-top:6px}
+.profile__since{font-size:10px;color:var(--faint);letter-spacing:.06em}
+.profile__stats{margin-top:16px;padding:12px 0 8px;border-top:1px solid rgba(255,255,255,.08);display:flex}
+.ps{flex:1;text-align:center}
+.ps+.ps{border-left:1px solid rgba(255,255,255,.07)}
+.ps__num{display:block;font-family:var(--font-d);font-size:17px;font-weight:600;letter-spacing:-.02em}
+.ps__label{display:block;font-size:10px;color:var(--faint);margin-top:3px}
+.cell-group{margin-top:13px;overflow:hidden}
+.cell{display:flex;align-items:center;gap:10px;padding:15px 14px;cursor:pointer}
+.cell+.cell{border-top:1px solid rgba(255,255,255,.07)}
+.cell:active{background:rgba(255,255,255,.04)}
+.cell__ic{
+  width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex-shrink:0;
+  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);
+}
+.cell__label{flex:1;font-size:14px}
+.cell__extra{font-size:11px;color:var(--faint);max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Toast */
+.toast{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.94);
+  z-index:30;padding:12px 20px;border-radius:14px;
+  font-size:13px;font-weight:600;white-space:nowrap;
+  background:linear-gradient(155deg,rgba(255,255,255,.16),rgba(255,255,255,.07));
+  border:1px solid rgba(255,255,255,.22);
+  -webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 20px 40px -18px rgba(0,0,0,.9);
+  opacity:0;pointer-events:none;transition:all .3s var(--ease);
+}
+.toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+
+/* 说明栏 */
+.notes{
+  max-width:760px;display:grid;gap:14px;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  width:100%;
+}
+.note{padding:16px 18px;border-radius:16px}
+.note h3{font-size:13px;font-weight:600;margin-bottom:6px}
+.note p{font-size:11.5px;color:var(--dim);line-height:1.7}
+
+@media (max-width:880px){
+  body{padding:20px 12px 40px;gap:20px}
+  .phone{
+    width:100%; max-width:390px; height:min(844px, 88vh);
+    border-radius:40px; padding:8px;
+  }
+  .phone::after{width:84px;height:22px;top:16px}
+  .screen{border-radius:32px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     头部
+     ============================================================ -->
+<header class="head">
+  <div class="head__kicker"><i></i>微信小程序 · 高保真可交互原型</div>
+  <h1>余客严选 · 购物下单<em>小程序</em></h1>
+  <p>液态玻璃材质 / 极简排版 / 高级商务感 —— 下方为真实可点交互：加购、改数量、结算下单、支付、收货全流程可跑通。</p>
+</header>
+
+<!-- 屏幕切换 -->
+<div class="switcher" id="switcher">
+  <button data-go="home" class="on">首页</button>
+  <button data-go="detail">商品详情</button>
+  <button data-go="cart">购物车</button>
+  <button data-go="checkout">确认订单</button>
+  <button data-go="orders">我的订单</button>
+  <button data-go="profile">个人中心</button>
+</div>
+
+<!-- ============================================================
+     手机
+     ============================================================ -->
+<div class="phone">
+  <div class="screen">
+    <div class="statusbar">
+      <span id="clock">9:41</span>
+      <span class="statusbar__right">
+        <span>5G</span>
+        <span class="statusbar__bat"></span>
+      </span>
+    </div>
+    <div id="root" style="flex:1;display:flex;flex-direction:column;min-height:0;position:relative"></div>
+  </div>
+</div>
+
+<!-- 说明 -->
+<div class="notes">
+  <div class="note glass">
+    <h3>液态玻璃配方</h3>
+    <p>backdrop-filter 模糊 + 饱和度提纯、1px 内高光边框、长距离冷调投影，三层叠出真实玻璃折射。</p>
+  </div>
+  <div class="note glass">
+    <h3>与小程序一致</h3>
+    <p>本原型的尺寸、色值、圆角、图标与小程序 WXSS 完全对应（1rpx = 0.5px），导出即可对照开发。</p>
+  </div>
+  <div class="note glass">
+    <h3>可跑通的下单链路</h3>
+    <p>首页加购 → 购物车勾选 → 结算填地址 → 提交订单 → 订单页去支付 → 确认收货。</p>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   数据层（与 utils/data.js 保持一致）
+   ============================================================ */
+const GOODS = [
+  { id:'g1', name:'极简机械键盘 68 键', subtitle:'铝合金机身 · 静音轴 · 三模连接', category:'digital',
+    price:899, originPrice:1099, sales:1284, stock:62, tag:'精选',
+    image:'https://picsum.photos/seed/yuke-goods-kb/800/800',
+    images:['https://picsum.photos/seed/yuke-goods-kb/900/900','https://picsum.photos/seed/yuke-goods-kb-2/900/900','https://picsum.photos/seed/yuke-goods-kb-3/900/900'],
+    specName:'轴体', specOptions:['静音红轴','茶轴','青轴'],
+    desc:'CNC 一体成型铝合金外壳，Gasket 结构填充，长时间敲击依旧沉稳。支持蓝牙 / 2.4G / 有线三模，可同时连接三台设备。',
+    features:['Gasket 结构 · 手感柔和','三模连接 · 全键无冲','3000mAh · 续航 90 天','PBT 键帽 · 耐磨不油'] },
+  { id:'g2', name:'冷萃咖啡礼盒', subtitle:'6 支装 · 浅烘果香 · 冷萃即饮', category:'coffee',
+    price:168, originPrice:198, sales:3562, stock:210, tag:'新品',
+    image:'https://picsum.photos/seed/yuke-goods-coffee/800/800',
+    images:['https://picsum.photos/seed/yuke-goods-coffee/900/900','https://picsum.photos/seed/yuke-goods-coffee-2/900/900'],
+    specName:'口味', specOptions:['果香拼配','坚果醇香','花香单品'],
+    desc:'低温慢萃 18 小时，酸质明亮、尾韵干净。氮气锁鲜瓶装，开盖即饮，亦可加冰或兑牛奶。',
+    features:['云南 + 埃塞拼配','氮气锁鲜 30 天','零糖零添加','6 支礼盒装'] },
+  { id:'g3', name:'阳极氧化铝笔筒', subtitle:'一体成型 · 哑光喷砂', category:'home',
+    price:129, originPrice:159, sales:842, stock:156, tag:'包邮',
+    image:'https://picsum.photos/seed/yuke-goods-holder/800/800',
+    images:['https://picsum.photos/seed/yuke-goods-holder/900/900','https://picsum.photos/seed/yuke-goods-holder-2/900/900'],
+    specName:'颜色', specOptions:['深空灰','月光银'],
+    desc:'整块铝材车削成型，底部植绒防刮。哑光喷砂表面不易留指纹，桌面视觉重量刚刚好。',
+    features:['6061 铝合金','底部植绒防刮','哑光喷砂工艺','直径 72mm'] },
+  { id:'g4', name:'真皮笔记本 A5', subtitle:'头层牛皮 · 100g 米白纸', category:'paper',
+    price:199, originPrice:249, sales:623, stock:88, tag:'手作',
+    image:'https://picsum.photos/seed/yuke-goods-note/800/800',
+    images:['https://picsum.photos/seed/yuke-goods-note/900/900','https://picsum.photos/seed/yuke-goods-note-2/900/900'],
+    specName:'内页', specOptions:['空白','横线','点阵'],
+    desc:'意大利植鞣革封皮，随时间氧化出独有色泽。100g 米白纸顺滑不洇墨，180° 摊平书写。',
+    features:['植鞣头层牛皮','100g 米白纸','180° 平摊装订','192 页'] },
+  { id:'g5', name:'降噪蓝牙耳机', subtitle:'-42dB 主动降噪 · 空间音频', category:'digital',
+    price:1299, originPrice:1499, sales:2140, stock:45, tag:'旗舰',
+    image:'https://picsum.photos/seed/yuke-goods-ear/800/800',
+    images:['https://picsum.photos/seed/yuke-goods-ear/900/900','https://picsum.photos/seed/yuke-goods-ear-2/900/900','https://picsum.photos/seed/yuke-goods-ear-3/900/900'],
+    specName:'配色', specOptions:['砚黑','月岩灰'],
+    desc:'双馈降噪架构，通勤地铁可压低约 42dB 环境噪声。支持空间音频与佩戴检测，摘下自动暂停。',
+    features:['-42dB 主动降噪','空间音频','单次 9 小时续航','IPX5 防水'] },
+  { id:'g6', name:'陶瓷手冲滤杯', subtitle:'螺旋导流 · 96 度角', category:'coffee',
+    price:249, originPrice:289, sales:1195, stock:130, tag:'手作',
+    image:'https://picsum.photos/seed/yuke-goods-dripper/800/800',
+    images:['https://picsum.photos/seed/yuke-goods-dripper/900/900','https://picsum.photos/seed/yuke-goods-dripper-2/900/900'],
+    specName:'容量', specOptions:['1-2 人份','2-4 人份'],
+    desc:'高温烧制陶瓷杯体，导热稳定、萃取更均匀。螺旋肋骨设计保证滤纸贴合，避免闷煮。',
+    features:['景德镇陶瓷','96° 锥形角','螺旋导流肋骨','可配同色分享壶'] },
+  { id:'g7', name:'桌面无线充电板', subtitle:'磁吸对位 · 15W 快充', category:'digital',
+    price:329, originPrice:399, sales:976, stock:174, tag:'新品',
+    image:'https://picsum.photos/seed/yuke-goods-charge/800/800',
+    images:['https://picsum.photos/seed/yuke-goods-charge/900/900','https://picsum.photos/seed/yuke-goods-charge-2/900/900'],
+    specName:'接口', specOptions:['Type-C','双口套装'],
+    desc:'磁吸自动对位，横竖屏都能充。表面硅胶防滑、底部配重设计，单手拿放不移位。',
+    features:['15W 磁吸快充','铝合金背板','硅胶防滑面','温控保护'] },
+  { id:'g8', name:'黄铜书签套装', subtitle:'四枚入 · 蚀刻工艺', category:'paper',
+    price:89, originPrice:119, sales:1450, stock:260, tag:'礼盒',
+    image:'https://picsum.photos/seed/yuke-goods-mark/800/800',
+    images:['https://picsum.photos/seed/yuke-goods-mark/900/900','https://picsum.photos/seed/yuke-goods-mark-2/900/900'],
+    specName:'图案', specOptions:['几何四式','星辰四式'],
+    desc:'0.8mm 黄铜片蚀刻成型，边缘倒角不伤纸。使用越久氧化包浆越有味道，适合长期主义读者。',
+    features:['0.8mm 黄铜','蚀刻 + 手工抛光','倒角不伤纸页','牛皮纸礼盒装'] }
+];
+const CATEGORIES = [
+  { id:'all', name:'全部' }, { id:'digital', name:'数码办公' },
+  { id:'coffee', name:'咖啡茶饮' }, { id:'home', name:'家居日用' }, { id:'paper', name:'文创纸品' }
+];
+const FREE_FREIGHT = 300, FREIGHT_FEE = 15;
+
+/* ============================================================
+   工具函数
+   ============================================================ */
+const fen = v => Math.round(Number(v) * 100);
+const yuan = f => Math.round(f) / 100;
+const money = v => Number(v).toFixed(2);
+function split(v){
+  const s = money(v), i = s.indexOf('.');
+  return { int: s.slice(0, i), dec: s.slice(i) };
+}
+const goodsById = id => GOODS.find(g => g.id === id);
+const itemKey = (id, spec) => id + '|' + (spec || '默认');
+
+/* ============================================================
+   状态
+   ============================================================ */
+const state = {
+  screen: 'home',
+  cat: 'all',
+  kw: '',
+  cart: [],           // {key,id,spec,qty,checked}
+  orders: [],
+  addr: null,
+  detailId: 'g1',
+  detailImg: 0,
+  specIndex: 0,
+  qty: 1,
+  checkoutItems: [],
+  checkoutFrom: 'cart',
+  remark: '',
+  editingAddr: false,
+  form: { name:'', phone:'', detail:'' },
+  formErr: {},
+  orderFilter: 'all'
+};
+
+const cartCount = () => state.cart.reduce((n, it) => n + it.qty, 0);
+const checkedItems = () => state.cart.filter(it => it.checked);
+function addToCart(id, spec, qty){
+  const key = itemKey(id, spec);
+  const hit = state.cart.find(it => it.key === key);
+  if (hit) hit.qty += qty; else state.cart.push({ key, id, spec, qty, checked:true });
+  syncTabbar();
+}
+function toast(msg){
+  const el = document.querySelector('.toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove('show'), 1400);
+}
+
+/* ============================================================
+   渲染：片段
+   ============================================================ */
+const priceBlock = (v, cls) => {
+  const s = split(v);
+  return `<span class="price ${cls||''}"><span class="price__sym">¥</span>`
+    + `<span class="price__int">${s.int}</span><span class="price__dec">${s.dec}</span></span>`;
+};
+
+const navbar = (title, opt = {}) => `
+  <div class="navbar">
+    ${opt.back ? `<div class="navbar__back" data-act="back"><i></i></div>` : ''}
+    <span class="navbar__title">${title}</span>
+    <div class="navbar__right">${opt.right || ''}</div>
+  </div>`;
+
+const brandBar = () => `
+  <div class="navbar">
+    <div class="brand">
+      <div class="brand__mark">余</div>
+      <div>
+        <div class="brand__name">余客严选</div>
+        <span class="brand__sub">CURATED STORE</span>
+      </div>
+    </div>
+    <div class="navbar__right">
+      <div class="iconbtn" data-go="cart">
+        <span class="ico ico-18 ico-cart"></span>
+        ${cartCount() ? `<span class="iconbtn__badge">${cartCount() > 99 ? '99+' : cartCount()}</span>` : ''}
+      </div>
+    </div>
+  </div>`;
+
+const tabbar = (active) => {
+  const items = [
+    { id:'home', label:'首页', icon:'ico-home' },
+    { id:'cart', label:'购物车', icon:'ico-cart', badge:true },
+    { id:'orders', label:'订单', icon:'ico-order' },
+    { id:'profile', label:'我的', icon:'ico-user' }
+  ];
+  return `<nav class="tabbar" id="tabbar">
+    ${items.map(it => `
+      <div class="tabbar__item ${active === it.id ? 'on' : ''}" data-go="${it.id}">
+        <span class="ico ico-22 ${it.icon}${active === it.id ? '--on' : ''}"></span>
+        <span>${it.label}</span>
+        ${it.badge && cartCount() ? `<span class="tabbar__badge">${cartCount() > 99 ? '99+' : cartCount()}</span>` : ''}
+      </div>`).join('')}
+  </nav>`;
+};
+
+const stepper = (qty, key, extraClass) => `
+  <div class="stepper ${extraClass||''}">
+    <div class="stepper__btn" data-act="qty" data-key="${key}" data-delta="-1"><span class="ico ico-14 ico-minus"></span></div>
+    <span class="stepper__num">${qty}</span>
+    <div class="stepper__btn stepper__btn--on" data-act="qty" data-key="${key}" data-delta="1"><span class="ico ico-14 ico-plus"></span></div>
+  </div>`;
+
+/* ============================================================
+   渲染：首页
+   ============================================================ */
+function renderHome(){
+  const kw = state.kw.trim().toLowerCase();
+  const list = GOODS.filter(g => {
+    const okCat = state.cat === 'all' || g.category === state.cat;
+    const okKw = !kw || g.name.toLowerCase().includes(kw) || g.subtitle.toLowerCase().includes(kw);
+    return okCat && okKw;
+  });
+  const minPrice = Math.min(...GOODS.map(g => g.price));
+
+  return `
+  ${brandBar()}
+  <div class="view">
+    <div class="hero glass-hi">
+      <div class="eyebrow"><i class="dot"></i>2026 精选上架</div>
+      <div class="hero__title">只收录经得起<span class="hero__hl">长期使用</span>的东西</div>
+      <div class="hero__desc">每款商品都由团队实物试用 30 天以上，宁可少，不肯将就。</div>
+      <div class="hero__stats">
+        <div class="hero__stat"><span class="hero__num">${GOODS.length}</span><span class="hero__label">在售单品</span></div>
+        <div class="hero__stat"><span class="hero__num">98.6%</span><span class="hero__label">好评率</span></div>
+        <div class="hero__stat"><span class="hero__num">${minPrice}<small>元起</small></span><span class="hero__label">入门价位</span></div>
+      </div>
+    </div>
+
+    <div class="search glass">
+      <span class="ico ico-16 ico-search"></span>
+      <input placeholder="搜索商品名称或特点" value="${state.kw}" data-input="kw">
+      ${state.kw ? `<span class="ico ico-12 ico-close" data-act="clearKw" style="cursor:pointer"></span>` : ''}
+    </div>
+
+    <div class="chips">
+      ${CATEGORIES.map(c => `<div class="chip ${state.cat === c.id ? 'on' : ''}" data-act="cat" data-id="${c.id}">${c.name}</div>`).join('')}
+    </div>
+
+    <div class="sec-head">
+      <span class="sec-title">全部商品</span>
+      <span class="sec-more">${list.length} 件</span>
+    </div>
+
+    ${list.length ? `<div class="goods-list">
+      ${list.map(g => `
+        <div class="goods glass" data-act="openDetail" data-id="${g.id}">
+          <div class="goods__media imgph">
+            <img src="${g.image}" alt="${g.name}" loading="lazy">
+            ${g.tag ? `<span class="tag ${g.tag === '旗舰' ? 'tag--gold' : ''} goods__tag">${g.tag}</span>` : ''}
+          </div>
+          <div class="goods__body">
+            <div class="goods__name">${g.name}</div>
+            <div class="goods__sub">${g.subtitle}</div>
+            <div class="goods__foot">
+              ${priceBlock(g.price)}
+              <div style="display:flex;align-items:center;gap:10px">
+                <span class="goods__sales">已售 ${g.sales > 999 ? (g.sales/1000).toFixed(1)+'k' : g.sales}</span>
+                <div class="addbtn" data-act="add" data-id="${g.id}"><span class="ico ico-16 ico-plus"></span></div>
+              </div>
+            </div>
+          </div>
+        </div>`).join('')}
+    </div>` : `
+    <div class="empty">
+      <div class="empty__icon">∅</div>
+      <div class="empty__title">没有找到相关商品</div>
+      <div class="empty__desc">换个关键词，或切换到「全部」分类看看</div>
+    </div>`}
+
+    <div class="footnote">— 余客严选 · 顺丰包邮 · 7 天无理由 —</div>
+  </div>
+  ${tabbar('home')}`;
+}
+
+/* ============================================================
+   渲染：详情
+   ============================================================ */
+function renderDetail(){
+  const g = goodsById(state.detailId) || GOODS[0];
+  const spec = g.specOptions[state.specIndex];
+  return `
+  ${navbar('商品详情', { back:true, right:`
+    <div class="iconbtn" data-go="cart">
+      <span class="ico ico-18 ico-cart"></span>
+      ${cartCount() ? `<span class="iconbtn__badge">${cartCount() > 99 ? '99+' : cartCount()}</span>` : ''}
+    </div>` })}
+  <div class="view${' '}view--flush">
+    <div class="gallery">
+      <img class="gallery__img" src="${g.images[state.detailImg] || g.image}" alt="${g.name}">
+      <div class="gallery__thumb">
+        ${g.images.map((im, i) => `<i class="${state.detailImg === i ? 'on' : ''}" data-act="gimg" data-index="${i}"><img src="${im}" alt=""></i>`).join('')}
+      </div>
+      <div class="gallery__nav">
+        ${g.images.map((_, i) => `<span class="gallery__dot ${state.detailImg === i ? 'on' : ''}"></span>`).join('')}
+      </div>
+    </div>
+
+    <div style="padding:0 16px">
+      <div class="detail-info glass">
+        <div class="detail-info__tags">
+          ${g.tag ? `<span class="tag ${g.tag === '旗舰' ? 'tag--gold' : ''}">${g.tag}</span>` : ''}
+          <span class="tag">正品保障</span>
+        </div>
+        <div class="detail-info__name">${g.name}</div>
+        <div class="detail-info__sub">${g.subtitle}</div>
+        <div class="detail-info__price">
+          ${priceBlock(g.price, 'price--lg')}
+          <span class="price-origin">¥${money(g.originPrice)}</span>
+          <span class="detail-info__sales">已售 ${g.sales > 999 ? (g.sales/1000).toFixed(1)+'k' : g.sales}</span>
+        </div>
+      </div>
+
+      <div class="promise glass-soft">
+        <div class="promise__item"><span class="ico ico-18 ico-shield"></span>官方正品</div>
+        <div class="promise__item"><span class="ico ico-18 ico-truck"></span>顺丰包邮</div>
+        <div class="promise__item"><span class="ico ico-18 ico-clock"></span>7 天无理由</div>
+      </div>
+
+      <div class="block glass-soft">
+        <div class="block__head">
+          <span class="block__title">${g.specName}</span>
+          <span class="block__val">${spec}</span>
+        </div>
+        <div class="specs">
+          ${g.specOptions.map((s, i) => `<div class="spec ${state.specIndex === i ? 'on' : ''}" data-act="spec" data-index="${i}">${s}</div>`).join('')}
+        </div>
+      </div>
+
+      <div class="block glass-soft">
+        <div class="block__head">
+          <span class="block__title">购买数量</span>
+          <span class="block__val">库存 ${g.stock}</span>
+        </div>
+        ${stepper(state.qty, 'detail')}
+      </div>
+
+      <div class="block glass">
+        <div class="block__title">商品详情</div>
+        <div class="detail-text" style="margin-top:8px">${g.desc}</div>
+        <div class="hairline" style="margin:12px 0"></div>
+        ${g.features.map(f => `<div class="feat"><span class="feat__ic"><span class="ico ico-12 ico-check"></span></span><span class="feat__tx">${f}</span></div>`).join('')}
+      </div>
+
+      <div class="footnote">余客严选 · 由团队实物试用后上架</div>
+    </div>
+  </div>
+
+  <div class="actionbar">
+    <div class="actionbar__inner glass-hi">
+      <div class="actionbar__cart" data-go="cart">
+        <span class="ico ico-20 ico-cart"></span><span>购物车</span>
+      </div>
+      <div class="btn" style="flex:1;height:40px;font-size:13.5px" data-act="addDetail">加入购物车</div>
+      <div class="btn btn--primary" style="flex:1;height:40px;font-size:13.5px" data-act="buyNow">立即购买</div>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   渲染：购物车
+   ============================================================ */
+function renderCart(){
+  const items = state.cart.map(it => {
+    const g = goodsById(it.id);
+    return g ? { ...it, g } : null;
+  }).filter(Boolean);
+
+  let totalFen = 0, qtySum = 0;
+  items.forEach(it => { if (it.checked){ totalFen += fen(it.g.price) * it.qty; qtySum += it.qty; } });
+  const allChecked = items.length > 0 && items.every(it => it.checked);
+
+  return `
+  ${navbar('购物车', { right:`<span style="font-size:12px;color:var(--faint)">共 ${cartCount()} 件</span>` })}
+  <div class="view">
+    ${items.length ? `
+      <div class="cart-list">
+        ${items.map(it => `
+          <div class="cart-item glass">
+            <div class="check ${it.checked ? 'on' : ''}" data-act="check" data-key="${it.key}">
+              ${it.checked ? '<span class="ico ico-12 ico-check"></span>' : ''}
+            </div>
+            <div class="cart-item__media imgph" data-act="openDetail" data-id="${it.id}">
+              <img src="${it.g.image}" alt="${it.g.name}">
+            </div>
+            <div class="cart-item__body">
+              <div class="cart-item__name" data-act="openDetail" data-id="${it.id}">${it.g.name}</div>
+              <div class="cart-item__spec">${it.spec}</div>
+              <div class="cart-item__foot">
+                ${priceBlock(it.g.price, 'price--sm')}
+                ${stepper(it.qty, it.key, 'stepper--sm')}
+              </div>
+            </div>
+            <div class="cart-item__del" data-act="remove" data-key="${it.key}"><span class="ico ico-14 ico-trash"></span></div>
+          </div>`).join('')}
+      </div>
+
+      <div class="tip glass-soft">
+        <span class="ico ico-16 ico-truck"></span>
+        <span>单笔满 300 元顺丰包邮，未满收取 15 元运费</span>
+      </div>
+    ` : `
+      <div class="empty">
+        <div class="empty__icon">∅</div>
+        <div class="empty__title">购物车还是空的</div>
+        <div class="empty__desc">挑几件经得起长期使用的好物吧</div>
+        <div class="btn btn--primary empty__btn" data-go="home">去逛逛</div>
+      </div>`}
+  </div>
+
+  ${items.length ? `
+  <div class="settle">
+    <div class="settle__inner glass-hi">
+      <div class="settle__all" data-act="checkAll">
+        <div class="check ${allChecked ? 'on' : ''}">${allChecked ? '<span class="ico ico-12 ico-check"></span>' : ''}</div>
+        <span>全选</span>
+      </div>
+      <div class="settle__sum">
+        ${priceBlock(yuan(totalFen))}
+        <span class="settle__hint">已选 ${qtySum} 件</span>
+      </div>
+      <div class="btn btn--primary ${qtySum === 0 ? 'btn--dim' : ''}" style="height:40px;font-size:13.5px" data-act="goCheckout">去结算</div>
+    </div>
+  </div>` : ''}
+  ${tabbar('cart')}`;
+}
+
+/* ============================================================
+   渲染：确认订单
+   ============================================================ */
+function renderCheckout(){
+  const items = state.checkoutItems.map(it => ({ ...it, g: goodsById(it.id) })).filter(it => it.g);
+  const goodsFen = items.reduce((s, it) => s + fen(it.g.price) * it.qty, 0);
+  const freeF = yuan(goodsFen) >= FREE_FREIGHT;
+  const freightFen = items.length ? (freeF ? 0 : fen(FREIGHT_FEE)) : 0;
+  const totalFen = goodsFen + freightFen;
+
+  return `
+  ${navbar('确认订单', { back:true })}
+  <div class="view">
+    ${state.editingAddr ? `
+      <div class="glass" style="margin-top:14px;padding:15px">
+        <div class="block__head">
+          <span class="block__title">收货信息</span>
+          <span class="ico ico-14 ico-close" style="cursor:pointer" data-act="closeAddr"></span>
+        </div>
+        <div class="field">
+          <span class="field__label">收货人</span>
+          <input class="field__input ${state.formErr.name ? 'err' : ''}" placeholder="请输入姓名" value="${state.form.name}" data-input="form.name">
+        </div>
+        <div class="field">
+          <span class="field__label">手机号</span>
+          <input class="field__input ${state.formErr.phone ? 'err' : ''}" placeholder="11 位手机号" maxlength="11" value="${state.form.phone}" data-input="form.phone">
+        </div>
+        <div class="field">
+          <span class="field__label">详细地址</span>
+          <textarea class="field__input ${state.formErr.detail ? 'err' : ''}" placeholder="省 / 市 / 区 + 街道门牌号" data-input="form.detail">${state.form.detail}</textarea>
+        </div>
+        <div class="btn btn--primary btn--block" data-act="saveAddr">保存地址</div>
+      </div>
+    ` : `
+      <div class="addr glass">
+        ${state.addr ? `
+          <div class="addr__row">
+            <div class="addr__ic"><span class="ico ico-16 ico-pin"></span></div>
+            <div style="flex:1">
+              <div class="addr__line1">
+                <span class="addr__name">${state.addr.name}</span>
+                <span class="addr__phone">${state.addr.phone}</span>
+                <span class="addr__default">默认</span>
+              </div>
+              <div class="addr__detail">${state.addr.detail}</div>
+            </div>
+            <span class="ico ico-14 ico-chevron" style="cursor:pointer" data-act="openAddr"></span>
+          </div>` : `
+          <div class="addr__empty" data-act="openAddr">
+            <div class="addr__ic"><span class="ico ico-16 ico-pin"></span></div>
+            <span class="grow">添加收货地址</span>
+            <span class="ico ico-14 ico-chevron"></span>
+          </div>`}
+      </div>`}
+
+    <div class="block glass">
+      <div class="block__head">
+        <span class="block__title">商品清单</span>
+        <span class="block__val">${items.length} 种</span>
+      </div>
+      ${items.map(it => `
+        <div class="line-item">
+          <div class="line-item__media imgph"><img src="${it.g.image}" alt=""></div>
+          <div style="flex:1;min-width:0">
+            <div class="line-item__name">${it.g.name}</div>
+            <div class="line-item__spec">${it.spec} · ×${it.qty}</div>
+          </div>
+          ${priceBlock(it.g.price * it.qty, 'price--sm')}
+        </div>`).join('')}
+    </div>
+
+    <div class="block glass-soft">
+      <div class="block__head"><span class="block__title">订单备注</span></div>
+      <textarea class="field__input" placeholder="如有特殊要求可在此说明（选填）" data-input="remark">${state.remark}</textarea>
+    </div>
+
+    <div class="block glass">
+      <div class="fee"><span class="fee__label">商品合计</span><span class="fee__val">¥${money(yuan(goodsFen))}</span></div>
+      <div class="fee">
+        <span class="fee__label">运费</span>
+        <span class="fee__val">${freeF ? '<span class="fee__free">已包邮</span>' : '¥' + money(yuan(freightFen))}</span>
+      </div>
+      <div class="hairline" style="margin:6px 0"></div>
+      <div class="fee fee--total">
+        <span class="fee__label">应付金额</span>
+        ${priceBlock(yuan(totalFen))}
+      </div>
+    </div>
+
+    <div class="notice">提交订单即表示同意《余客严选服务条款》· 支持 7 天无理由退换</div>
+  </div>
+
+  <div style="position:absolute;left:12px;right:12px;bottom:12px;z-index:10">
+    <div class="glass-hi" style="display:flex;align-items:center;gap:12px;padding:10px 12px 10px 16px">
+      <div style="flex:1">
+        <span style="display:block;font-size:10px;color:var(--faint)">应付</span>
+        ${priceBlock(yuan(totalFen))}
+      </div>
+      <div class="btn btn--primary" style="width:150px;height:42px" data-act="submitOrder">提交订单</div>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   渲染：订单 / 我的
+   ============================================================ */
+function renderOrders(){
+  const list = state.orderFilter === 'all' ? state.orders : state.orders.filter(o => o.status === state.orderFilter);
+  const filters = [{ id:'all', name:'全部' }, { id:'unpaid', name:'待付款' }, { id:'paid', name:'待发货' }, { id:'done', name:'已完成' }];
+
+  return `
+  ${navbar('我的订单', { right:`<span style="font-size:12px;color:var(--faint)">${state.orders.length} 笔</span>` })}
+  <div class="view">
+    <div class="filters">
+      ${filters.map(f => `<div class="chip ${state.orderFilter === f.id ? 'on' : ''}" data-act="ofilter" data-id="${f.id}">${f.name}</div>`).join('')}
+    </div>
+
+    ${list.length ? `<div class="order-list">
+      ${list.map(o => `
+        <div class="order glass">
+          <div class="order__head">
+            <span class="order__no">${o.id}</span>
+            <span class="order__status order__status--${o.status}">${o.statusText}</span>
+          </div>
+          <div>
+            ${o.items.slice(0,3).map(it => `
+              <div class="og">
+                <div class="og__media imgph"><img src="${it.image}" alt=""></div>
+                <div style="flex:1;min-width:0">
+                  <div class="og__name">${it.name}</div>
+                  <div class="og__spec">${it.spec} · ×${it.qty}</div>
+                </div>
+              </div>`).join('')}
+          </div>
+          <div class="order__foot">
+            <span class="order__time"><span class="ico ico-12 ico-clock"></span>${o.timeText}</span>
+            <span><span class="order__sum-label">合计</span>${priceBlock(o.total, 'price--sm')}</span>
+          </div>
+          <div class="order__actions">
+            ${o.status === 'unpaid' ? `<div class="btn btn--primary btn--sm" data-act="pay" data-id="${o.id}">去支付</div>` : ''}
+            ${o.status === 'paid' ? `<div class="btn btn--sm" data-act="receive" data-id="${o.id}">确认收货</div>` : ''}
+            ${o.status === 'done' ? `<span class="order__done">已完成 · 感谢购买</span>` : ''}
+          </div>
+        </div>`).join('')}
+    </div>` : `
+      <div class="empty">
+        <div class="empty__icon">∅</div>
+        <div class="empty__title">还没有相关订单</div>
+        <div class="empty__desc">下单后可在这里查看物流与支付状态</div>
+        <div class="btn btn--primary empty__btn" data-go="home">去逛逛</div>
+      </div>`}
+  </div>
+  ${tabbar('orders')}`;
+}
+
+function renderProfile(){
+  const total = state.orders.length;
+  const unpaid = state.orders.filter(o => o.status === 'unpaid').length;
+  const paid = state.orders.filter(o => o.status === 'paid').length;
+  return `
+  ${navbar('我的')}
+  <div class="view">
+    <div class="profile glass-hi">
+      <div class="profile__top">
+        <div class="avatar">余</div>
+        <div>
+          <div class="profile__name">余客</div>
+          <div class="profile__level">
+            <span class="tag tag--gold">BLACK CARD</span>
+            <span class="profile__since">since 2018</span>
+          </div>
+        </div>
+      </div>
+      <div class="profile__stats">
+        <div class="ps" data-go="orders"><span class="ps__num">${total}</span><span class="ps__label">全部订单</span></div>
+        <div class="ps" data-go="orders"><span class="ps__num">${unpaid}</span><span class="ps__label">待付款</span></div>
+        <div class="ps" data-go="orders"><span class="ps__num">${paid}</span><span class="ps__label">待发货</span></div>
+        <div class="ps" data-go="cart"><span class="ps__num">${cartCount()}</span><span class="ps__label">购物车</span></div>
+      </div>
+    </div>
+
+    <div class="cell-group glass">
+      <div class="cell" data-go="orders">
+        <div class="cell__ic"><span class="ico ico-16 ico-order"></span></div>
+        <span class="cell__label">我的订单</span>
+        <span class="cell__extra">${total} 笔</span>
+        <span class="ico ico-14 ico-chevron"></span>
+      </div>
+      <div class="cell" data-act="addrInfo">
+        <div class="cell__ic"><span class="ico ico-16 ico-pin"></span></div>
+        <span class="cell__label">收货地址</span>
+        <span class="cell__extra">${state.addr ? state.addr.name + ' · ' + state.addr.phone : '未设置'}</span>
+        <span class="ico ico-14 ico-chevron"></span>
+      </div>
+      <div class="cell" data-act="contact">
+        <div class="cell__ic"><span class="ico ico-16 ico-shield"></span></div>
+        <span class="cell__label">联系客服</span>
+        <span class="cell__extra">10:00–19:00</span>
+        <span class="ico ico-14 ico-chevron"></span>
+      </div>
+      <div class="cell" data-act="about">
+        <div class="cell__ic"><span class="ico ico-16 ico-clock"></span></div>
+        <span class="cell__label">关于余客严选</span>
+        <span class="cell__extra">v1.0.0</span>
+        <span class="ico ico-14 ico-chevron"></span>
+      </div>
+    </div>
+
+    <div class="footnote">余客严选 · 实物试用 30 天以上才上架</div>
+  </div>
+  ${tabbar('profile')}`;
+}
+
+/* ============================================================
+   主渲染
+   ============================================================ */
+const RENDERERS = {
+  home: renderHome, detail: renderDetail, cart: renderCart,
+  checkout: renderCheckout, orders: renderOrders, profile: renderProfile
+};
+
+function render(){
+  const root = document.getElementById('root');
+  const html = (RENDERERS[state.screen] || renderHome)();
+  const keepFocus = document.activeElement && document.activeElement.dataset.input;
+  const selStart = keepFocus ? document.activeElement.selectionStart : null;
+
+  root.innerHTML = html + '<div class="toast"></div>';
+
+  // 同步顶部切换按钮
+  document.querySelectorAll('#switcher button').forEach(b => {
+    b.classList.toggle('on', b.dataset.go === state.screen);
+  });
+  // 恢复输入焦点
+  if (keepFocus){
+    const el = root.querySelector(`[data-input="${keepFocus}"]`);
+    if (el){ el.focus(); if (selStart != null && el.setSelectionRange) el.setSelectionRange(selStart, selStart); }
+  }
+}
+function syncTabbar(){ /* 角标随渲染更新 */ }
+
+/* ============================================================
+   事件
+   ============================================================ */
+function openDetail(id){
+  state.detailId = id; state.detailImg = 0; state.specIndex = 0; state.qty = 1;
+  state.screen = 'detail'; render();
+}
+function goScreen(name){
+  if (name === 'checkout' && state.checkoutItems.length === 0) {
+    const items = checkedItems();
+    if (!items.length){ toast('请先选择商品'); return; }
+    state.checkoutItems = items.map(it => ({ ...it }));
+    state.checkoutFrom = 'cart';
+  }
+  state.screen = name;
+  if (name !== 'checkout') state.editingAddr = false;
+  render();
+  const view = document.querySelector('.view');
+  if (view) view.scrollTop = 0;
+}
+
+document.addEventListener('click', (e) => {
+  const go = e.target.closest('[data-go]');
+  if (go){ goScreen(go.dataset.go); return; }
+
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const act = el.dataset.act;
+
+  /* ---- 首页 ---- */
+  if (act === 'cat'){ state.cat = el.dataset.id; render(); return; }
+  if (act === 'clearKw'){ state.kw = ''; render(); return; }
+  if (act === 'openDetail'){ openDetail(el.dataset.id); return; }
+  if (act === 'add'){
+    const g = goodsById(el.dataset.id);
+    addToCart(g.id, g.specOptions[0], 1);
+    toast('已加入购物车'); render(); return;
+  }
+  /* ---- 详情 ---- */
+  if (act === 'gimg'){ state.detailImg = Number(el.dataset.index); render(); return; }
+  if (act === 'spec'){ state.specIndex = Number(el.dataset.index); render(); return; }
+  if (act === 'addDetail'){
+    const g = goodsById(state.detailId);
+    addToCart(g.id, g.specOptions[state.specIndex], state.qty);
+    toast('已加入购物车'); render(); return;
+  }
+  if (act === 'buyNow'){
+    const g = goodsById(state.detailId);
+    const spec = g.specOptions[state.specIndex];
+    state.checkoutItems = [{ key:itemKey(g.id, spec), id:g.id, spec, qty:state.qty, checked:true }];
+    state.checkoutFrom = 'buynow';
+    state.screen = 'checkout'; render(); return;
+  }
+  /* ---- 购物车 ---- */
+  if (act === 'qty'){
+    const key = el.dataset.key, delta = Number(el.dataset.delta);
+    if (key === 'detail'){
+      const next = state.qty + delta;
+      const g = goodsById(state.detailId);
+      if (next >= 1 && next <= g.stock) state.qty = next;
+      render(); return;
+    }
+    const it = state.cart.find(x => x.key === key);
+    if (it && it.qty + delta >= 1){ it.qty += delta; render(); }
+    return;
+  }
+  if (act === 'check'){
+    const it = state.cart.find(x => x.key === el.dataset.key);
+    if (it){ it.checked = !it.checked; render(); }
+    return;
+  }
+  if (act === 'checkAll'){
+    const all = state.cart.length > 0 && state.cart.every(it => it.checked);
+    state.cart.forEach(it => { it.checked = !all; });
+    render(); return;
+  }
+  if (act === 'remove'){
+    state.cart = state.cart.filter(x => x.key !== el.dataset.key);
+    toast('已移出购物车'); render(); return;
+  }
+  if (act === 'goCheckout'){
+    const items = checkedItems();
+    if (!items.length){ toast('请先选择商品'); return; }
+    state.checkoutItems = items.map(it => ({ ...it }));
+    state.checkoutFrom = 'cart';
+    state.screen = 'checkout'; render(); return;
+  }
+  /* ---- 结算 ---- */
+  if (act === 'openAddr'){
+    state.editingAddr = true;
+    state.form = state.addr ? { ...state.addr } : { name:'', phone:'', detail:'' };
+    state.formErr = {}; render(); return;
+  }
+  if (act === 'closeAddr'){ state.editingAddr = false; render(); return; }
+  if (act === 'saveAddr'){
+    const f = state.form;
+    const err = {
+      name: (f.name||'').trim().length < 2,
+      phone: !/^1[3-9]\d{9}$/.test((f.phone||'').trim()),
+      detail: (f.detail||'').trim().length < 5
+    };
+    state.formErr = err;
+    if (err.name || err.phone || err.detail){ render(); toast('请检查地址信息'); return; }
+    state.addr = { name:f.name.trim(), phone:f.phone.trim(), detail:f.detail.trim() };
+    state.editingAddr = false;
+    toast('地址已保存'); render(); return;
+  }
+  if (act === 'submitOrder'){
+    if (!state.checkoutItems.length){ toast('没有可结算的商品'); return; }
+    if (!state.addr){ toast('请先填写收货地址'); state.editingAddr = true; render(); return; }
+    const items = state.checkoutItems.map(it => {
+      const g = goodsById(it.id);
+      return { id:g.id, name:g.name, spec:it.spec, qty:it.qty, price:g.price, image:g.image };
+    });
+    const goodsFen = items.reduce((s, it) => s + fen(it.price) * it.qty, 0);
+    const freightFen = yuan(goodsFen) >= FREE_FREIGHT ? 0 : fen(FREIGHT_FEE);
+    const d = new Date(), p = n => (n < 10 ? '0' + n : n);
+    const timeText = `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+    state.orders.unshift({
+      id: 'YK' + String(Date.now()).slice(-10),
+      status: 'unpaid', statusText: '待付款',
+      items, total: yuan(goodsFen + freightFen), timeText
+    });
+    if (state.checkoutFrom === 'cart') state.cart = state.cart.filter(it => !it.checked);
+    state.checkoutItems = []; state.remark = '';
+    toast('下单成功');
+    state.screen = 'orders'; state.orderFilter = 'all';
+    render(); return;
+  }
+  /* ---- 订单 ---- */
+  if (act === 'ofilter'){ state.orderFilter = el.dataset.id; render(); return; }
+  if (act === 'pay'){
+    const o = state.orders.find(x => x.id === el.dataset.id);
+    if (o){ o.status = 'paid'; o.statusText = '待发货'; }
+    toast('支付成功'); render(); return;
+  }
+  if (act === 'receive'){
+    const o = state.orders.find(x => x.id === el.dataset.id);
+    if (o){ o.status = 'done'; o.statusText = '已完成'; }
+    toast('已确认收货'); render(); return;
+  }
+  /* ---- 我的 ---- */
+  if (act === 'addrInfo'){
+    toast(state.addr ? state.addr.name + '  ' + state.addr.phone : '下单时可填写收货地址');
+    return;
+  }
+  if (act === 'contact'){ toast('客服：209382141@qq.com'); return; }
+  if (act === 'about'){ toast('实物试用 30 天以上才上架'); return; }
+});
+
+/* 输入（不重渲染，仅改状态，避免打断输入） */
+document.addEventListener('input', (e) => {
+  const key = e.target.dataset.input;
+  if (!key) return;
+  if (key === 'kw'){ state.kw = e.target.value; render(); return; }
+  if (key === 'remark'){ state.remark = e.target.value; return; }
+  if (key.indexOf('form.') === 0){
+    const f = key.split('.')[1];
+    state.form[f] = e.target.value;
+  }
+});
+
+/* 顶部切换按钮 */
+document.getElementById('switcher').addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const target = b.dataset.go;
+  if (target === 'cart' && state.cart.length === 0){
+    addToCart(GOODS[0].id, GOODS[0].specOptions[0], 1);
+  }
+  if (target === 'checkout'){
+    const src = checkedItems().length ? checkedItems() : [{ key:itemKey(GOODS[1].id, GOODS[1].specOptions[0]), id:GOODS[1].id, spec:GOODS[1].specOptions[0], qty:1, checked:true }];
+    state.checkoutItems = src.map(it => ({ ...it }));
+  }
+  if (target === 'orders' && state.orders.length === 0){
+    state.orders.unshift({
+      id:'YK2847103956', status:'unpaid', statusText:'待付款',
+      items:[{ id:GOODS[1].id, name:GOODS[1].name, spec:'果香拼配', qty:2, price:GOODS[1].price, image:GOODS[1].image }],
+      total: 336 + 15, timeText:'2026-04-18 14:26'
+    });
+  }
+  if (target === 'detail' && state.screen === 'home' && !state.detailId) state.detailId = GOODS[0].id;
+  goScreen(target);
+});
+
+/* 时钟 */
+(function clock(){
+  const el = document.getElementById('clock');
+  const tick = () => {
+    const d = new Date();
+    el.textContent = d.getHours() + ':' + (d.getMinutes() < 10 ? '0' + d.getMinutes() : d.getMinutes());
+  };
+  tick(); setInterval(tick, 20000);
+})();
+
+/* 启动：默认给购物车塞两件，方便直接体验结算流程 */
+state.cart = [
+  { key:itemKey('g2','果香拼配'), id:'g2', spec:'果香拼配', qty:2, checked:true },
+  { key:itemKey('g8','几何四式'), id:'g8', spec:'几何四式', qty:1, checked:true }
+];
+render();
+</script>
+</body>
+</html>
