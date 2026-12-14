@@ -10,7 +10,7 @@ Page({
     stats: { total: 0, unpaid: 0, paid: 0, done: 0 },
     cartCount: 0,
     addressText: '未设置',
-    version: 'v1.0.0'
+    version: 'v1.1.0'
   },
 
   onLoad() {
