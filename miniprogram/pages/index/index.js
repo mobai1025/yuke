@@ -2,6 +2,7 @@
 const app = getApp();
 const dataApi = require('../../utils/data.js');
 const store = require('../../utils/store.js');
+const fmt = require('../../utils/format.js');
 
 Page({
   data: {
@@ -58,7 +59,7 @@ Page({
       priceInt: p.int,
       priceDec: p.dec,
       originText: g.originPrice ? dataApi.money(g.originPrice) : '',
-      salesText: g.sales > 999 ? (g.sales / 1000).toFixed(1) + 'k' : String(g.sales)
+      salesText: fmt.salesText(g.sales)
     };
   },
 
@@ -82,7 +83,8 @@ Page({
   /** 加入购物车（阻止冒泡，不跳详情） */
   onAdd(e) {
     const id = e.currentTarget.dataset.id;
-    const count = store.addToCart(id, '默认', 1);
+    const goods = dataApi.getGoodsById(id);
+    const count = store.addToCart(id, '默认', 1, goods && goods.stock);
     this.setData({ cartCount: count });
     this.syncTabBar();
     wx.showToast({ title: '已加入购物车', icon: 'none', duration: 1200 });

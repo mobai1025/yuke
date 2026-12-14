@@ -1,0 +1,10 @@
+{
+  "name": "yuke-miniprogram",
+  "version": "1.1.0",
+  "private": true,
+  "description": "余客严选 · 液态玻璃风格微信购物小程序",
+  "scripts": {
+    "lint": "node scripts/check.js",
+    "check": "node scripts/check.js"
+  }
+}

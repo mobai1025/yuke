@@ -94,7 +94,13 @@ Page({
     if (!item) return;
     const next = item.qty + Number(delta);
     if (next < 1) return;
-    store.updateQty(key, next);
+    const g = dataApi.getGoodsById(item.id);
+    const stock = g && g.stock;
+    if (stock && next > stock) {
+      wx.showToast({ title: '已达库存上限', icon: 'none' });
+      return;
+    }
+    store.updateQty(key, next, stock);
     this.load();
     this.syncTabBar();
   },

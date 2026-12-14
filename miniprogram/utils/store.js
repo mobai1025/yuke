@@ -48,11 +48,29 @@ function saveCart() {
   safeSet(CART_KEY, cart);
 }
 
-/** 加入购物车（同商品同规格累加数量） */
-function addToCart(id, spec, qty) {
-  const n = Math.max(1, parseInt(qty, 10) || 1);
+/** 库存上限归一化：非法/缺省值视为不限（0） */
+function normalizeStock(stock) {
+  const n = Number(stock);
+  return n > 0 ? Math.floor(n) : 0;
+}
+
+/**
+ * 加入购物车（同商品同规格累加数量）
+ * @param {string} id 商品 id
+ * @param {string} spec 规格
+ * @param {number} qty 数量
+ * @param {number} [stock] 库存上限，传入后自动封顶，防止超卖
+ * @returns {number} 购物车总件数
+ */
+function addToCart(id, spec, qty, stock) {
+  const limit = normalizeStock(stock);
+  let n = Math.max(1, parseInt(qty, 10) || 1);
   const key = itemKey(id, spec);
   const hit = cart.find(it => it.key === key);
+  const current = hit ? hit.qty : 0;
+  // 库存封顶：已在购物车中的数量 + 本次新增 不得超过库存
+  if (limit > 0 && current + n > limit) n = limit - current;
+  if (n <= 0) return cartCount();
   if (hit) {
     hit.qty += n;
   } else {
@@ -62,9 +80,16 @@ function addToCart(id, spec, qty) {
   return cartCount();
 }
 
-/** 修改数量（最小 1） */
-function updateQty(key, qty) {
-  const n = Math.max(1, parseInt(qty, 10) || 1);
+/**
+ * 修改数量（最小 1，可选库存封顶）
+ * @param {string} key 条目唯一键
+ * @param {number} qty 目标数量
+ * @param {number} [stock] 库存上限
+ */
+function updateQty(key, qty, stock) {
+  const limit = normalizeStock(stock);
+  let n = Math.max(1, parseInt(qty, 10) || 1);
+  if (limit > 0 && n > limit) n = limit;
   const hit = cart.find(it => it.key === key);
   if (hit) hit.qty = n;
   saveCart();
@@ -106,24 +131,37 @@ function getCheckedItems() {
 }
 
 /**
- * 结算金额汇总
- * @returns { count, fenCount, fenTotal, total, original, discount }
+ * 结算金额汇总（全整数「分」运算，规避浮点误差）
+ * @param {Object} goodsMap 以商品 id 为键的商品字典
+ * @returns {{count:number, fenTotal:number, total:number, original:number, saved:number, items:Array}}
  */
 function sumChecked(goodsMap) {
   const items = getCheckedItems();
-  let fenCount = 0;
+  let count = 0;
   let fenTotal = 0;
+  let fenOriginal = 0;
   items.forEach(it => {
     const g = goodsMap[it.id];
     if (!g) return;
-    fenCount += it.qty;
+    count += it.qty;
     fenTotal += Math.round(g.price * 100) * it.qty;
+    fenOriginal += Math.round((g.originPrice || g.price) * 100) * it.qty;
   });
   return {
-    count: fenCount,
+    count,
+    fenTotal,
     total: fenTotal / 100,
+    original: fenOriginal / 100,
+    saved: (fenOriginal - fenTotal) / 100,
     items
   };
+}
+
+/** 按 id 列表生成商品字典，供 sumChecked / 页面金额计算复用 */
+function goodsMap(goods) {
+  const map = {};
+  (goods || []).forEach(g => { map[g.id] = g; });
+  return map;
 }
 
 /* ---------------- 收货地址 ---------------- */
@@ -151,8 +189,10 @@ function getOrderById(id) {
  */
 function createOrder(payload) {
   const now = Date.now();
+  // 时间戳后 10 位 + 4 位随机，避免同一毫秒内连续下单产生重复单号
+  const rand = Math.floor(Math.random() * 10000).toString().padStart(4, '0');
   const order = {
-    id: 'YK' + now.toString().slice(-10),
+    id: 'YK' + now.toString().slice(-10) + rand,
     createTime: now,
     status: 'unpaid',           // unpaid | paid | done
     statusText: '待付款',
@@ -204,7 +244,7 @@ module.exports = {
   init,
   // 购物车
   getCart, addToCart, updateQty, toggleCheck, toggleAll,
-  removeItem, clearChecked, cartCount, getCheckedItems, sumChecked, itemKey,
+  removeItem, clearChecked, cartCount, getCheckedItems, sumChecked, goodsMap, itemKey,
   // 地址
   getAddress, setAddress,
   // 订单

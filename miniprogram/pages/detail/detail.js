@@ -2,6 +2,7 @@
 const app = getApp();
 const dataApi = require('../../utils/data.js');
 const store = require('../../utils/store.js');
+const fmt = require('../../utils/format.js');
 
 Page({
   data: {
@@ -38,7 +39,7 @@ Page({
         priceInt: p.int,
         priceDec: p.dec,
         originText: raw.originPrice ? dataApi.money(raw.originPrice) : '',
-        salesText: raw.sales > 999 ? (raw.sales / 1000).toFixed(1) + 'k' : String(raw.sales),
+        salesText: fmt.salesText(raw.sales),
         stock: raw.stock
       }
     });
@@ -76,8 +77,17 @@ Page({
 
   /** 加入购物车 */
   onAddCart() {
+    const g = this.data.goods;
     const spec = this.currentSpec();
-    const count = store.addToCart(this.data.goods.id, spec, this.data.qty);
+    // 以「当前已选数量 + 购物车中同规格已有数量」校验库存，避免重复加购超卖
+    const existing = store.getCart()
+      .filter(it => it.key === store.itemKey(g.id, spec))
+      .reduce((n, it) => n + it.qty, 0);
+    if (existing + this.data.qty > g.stock) {
+      wx.showToast({ title: '库存不足', icon: 'none' });
+      return;
+    }
+    const count = store.addToCart(g.id, spec, this.data.qty, g.stock);
     this.setData({ cartCount: count });
     wx.showToast({ title: '已加入购物车', icon: 'none' });
   },

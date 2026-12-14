@@ -1,6 +1,7 @@
 // pages/profile/profile.js —— 个人中心
 const app = getApp();
 const store = require('../../utils/store.js');
+const fmt = require('../../utils/format.js');
 
 Page({
   data: {
@@ -36,7 +37,7 @@ Page({
     this.setData({
       stats: store.orderStats(),
       cartCount: store.cartCount(),
-      addressText: addr ? (addr.name + ' · ' + addr.phone) : '未设置'
+      addressText: addr ? (addr.name + ' · ' + fmt.maskPhone(addr.phone)) : '未设置'
     });
   },
 

@@ -1,0 +1,30 @@
+# 依赖
+node_modules/
+
+# 微信开发者工具本地配置（含个人 AppID / 路径，不应入库）
+project.private.config.json
+*.local.json
+
+# 编辑器 / 系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.log
+
+# 临时与构建产物
+dist/
+build/
+.temp/
+.cache/
+coverage/
+
+# 小程序上传产物
+*.wxss.map
+miniprogram_npm/
+
+# 环境密钥（防止误提交 token 等敏感信息）
+.env
+.env.*
+*.pem

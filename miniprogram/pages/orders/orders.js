@@ -2,6 +2,7 @@
 const app = getApp();
 const dataApi = require('../../utils/data.js');
 const store = require('../../utils/store.js');
+const fmt = require('../../utils/format.js');
 
 const FILTERS = [
   { id: 'all', name: '全部' },
@@ -35,14 +36,6 @@ Page({
     }
   },
 
-  /** 时间格式化 */
-  fmtTime(ts) {
-    const d = new Date(ts);
-    const p = n => (n < 10 ? '0' + n : '' + n);
-    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate())
-      + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
-  },
-
   load() {
     const list = store.getOrders();
     const filtered = this.data.filter === 'all'
@@ -56,7 +49,7 @@ Page({
         id: o.id,
         status: o.status,
         statusText: o.statusText,
-        timeText: this.fmtTime(o.createTime),
+        timeText: fmt.fmtTime(o.createTime),
         totalInt: s.int,
         totalDec: s.dec,
         qtySum: (o.items || []).reduce((n, it) => n + it.qty, 0),

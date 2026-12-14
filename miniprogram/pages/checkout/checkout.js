@@ -56,13 +56,9 @@ Page({
 
     // 金额（以分为单位计算，避免浮点误差）
     let goodsFen = 0;
-    items.forEach((it, idx) => {
-      const g = dataApi.getGoodsById(raw[idx] && raw[idx].id ? raw[idx].id : it.id);
-      // 用原始数据重新累加，保证精度
-    });
     raw.forEach(it => {
       const g = dataApi.getGoodsById(it.id);
-      if (g) goodsFen += Math.round(g.price * 100) * it.qty;
+      if (g) goodsFen += dataApi.yuanToFen(g.price) * it.qty;
     });
 
     const goodsYuan = goodsFen / 100;
