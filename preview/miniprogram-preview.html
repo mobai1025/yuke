@@ -1272,8 +1272,8 @@ function renderProfile(){
       </div>
       <div class="cell" data-act="contact">
         <div class="cell__ic"><span class="ico ico-16 ico-shield"></span></div>
-        <span class="cell__label">联系客服</span>
-        <span class="cell__extra">10:00–19:00</span>
+        <span class="cell__label">我的 QQ 主页</span>
+        <span class="cell__extra">209382141</span>
         <span class="ico ico-14 ico-chevron"></span>
       </div>
       <div class="cell" data-act="about">
@@ -1463,7 +1463,20 @@ document.addEventListener('click', (e) => {
     toast(state.addr ? state.addr.name + '  ' + state.addr.phone : '下单时可填写收货地址');
     return;
   }
-  if (act === 'contact'){ toast('客服：209382141@qq.com'); return; }
+  if (act === 'contact'){
+    // 优先唤起 QQ 客户端访问主页；PC/无 QQ 环境回退到网页版 QQ 空间
+    var qq = '209382141';
+    var web = 'https://user.qzone.qq.com/' + qq;
+    try {
+      var ifr = document.createElement('iframe');
+      ifr.style.display = 'none';
+      ifr.src = 'mqq://im/chat?chat_type=wpa&uin=' + qq + '&version=1&src_type=web';
+      document.body.appendChild(ifr);
+      setTimeout(function(){ document.body.removeChild(ifr); }, 600);
+    } catch (e) {}
+    window.open(web, '_blank');
+    return;
+  }
   if (act === 'about'){ toast('实物试用 30 天以上才上架'); return; }
 });
 

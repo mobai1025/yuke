@@ -48,16 +48,16 @@ Page({
 
   onContact() {
     wx.showModal({
-      title: '联系客服',
-      content: '商务合作与售后咨询：\n微信 / 电话：209382141@qq.com',
-      confirmText: '复制微信号',
+      title: '联系我',
+      content: 'QQ / 邮箱：209382141\n\n点「复制QQ号」后，打开 QQ 搜索该号码即可找到我、加好友或访问我的 QQ 主页。',
+      confirmText: '复制QQ号',
       cancelText: '知道了',
       confirmColor: '#3D8BFF',
       success: (res) => {
         if (res.confirm) {
           wx.setClipboardData({
-            data: '209382141@qq.com',
-            success() { wx.showToast({ title: '已复制', icon: 'none' }); }
+            data: '209382141',
+            success() { wx.showToast({ title: '已复制QQ号', icon: 'none' }); }
           });
         }
       }

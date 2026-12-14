@@ -64,8 +64,8 @@
 
       <view class="cell" bindtap="onContact" hover-class="cell--press">
         <view class="cell__ic"><view class="ico ico-28 ico-shield"></view></view>
-        <text class="cell__label">联系客服</text>
-        <text class="cell__extra">工作日 10:00–19:00</text>
+        <text class="cell__label">联系我（QQ）</text>
+        <text class="cell__extra">QQ 209382141</text>
         <view class="ico ico-28 ico-chevron"></view>
       </view>
 
